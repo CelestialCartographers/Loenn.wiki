@@ -82,12 +82,12 @@ Placement information consists of up to three fields:
   A list of entity attributes specifying the order that these attributes will be displayed in in the properties menu. Any attribute not specified in this table will be added to the end of the menu in alphabetical order. Defaults to displaying `x`, `y`, `width` and `height` at the top.
 - `fieldInformation:table`  
   `fieldInformation(entity):table`  
-  Key-value pairs of entity attributes. Each key is an attribute name as specified in the placement `data` and its value is a table specifying additional metadata relevant for displaying the attribute's value.
+  Key-value pairs of entity attributes. Each key is an attribute name as specified in the placement `data` and its value is a table specifying additional metadata relevant for displaying the attribute's value. Custom form fields may add their own options here.
   - `fieldType:string`  
     Determines the type of field used to display and validate the attribute. May be `"integer"`, `"color"`, `"boolean"`, `"number"`, or `"string"`. Only `"integer"` and `"color"` are usually useful as the other types will typically be guessed from the attribute's current value.
-  - `minimumValue:number or integer`  
+  - `minimumValue:integer or number`  
     Used with the `"integer"` and `"number"` field types. Determines the minimum allowed value for that attribute. Defaults to negative infinity (`-math.huge`)
-  - `maximumValue:number or integer`  
+  - `maximumValue:integer or number`  
     Used with the `"integer"` and `"number"` field types. Determines the minimum allowed value for that attribute. Defaults to positive infinity (`math.huge`)
   - `validator(string):boolean`  
     Used with the `"string"` field type. Returns `true` if the input string is valid for the attribute. Defaults to accepting any string.
@@ -95,15 +95,71 @@ Placement information consists of up to three fields:
     Used with the `"string"` field type. Converts the string from what is displayed in property field into the stored attribute data. Defaults to the identity.
   - `displayTransformer(string):string`  
     Used with the `"string"` field type. Converts the string from the the stored attribute data into a string used for display in the property field. Defaults to the identity.
+  - `options:table`  
+    Used with the `"string"` field type and turns it into a dropdown. Contains key-value pairs where each key is the option as displayed in the properties window and its value is the value written to the attribute. Options are sorted alphabetically. If custom order is needed, may also be a list of pairs in the form `{text, value}`.
+  - `editable:boolean`  
+  Used with the `"string"` field type if `options` is defined. Turns the dropdown into an editable dropdown if `true`, allowing manual entry of values that are not part of `options`. Defaults to `false`.
   - `allowXNAColors:boolean`  
-    Used with the `"color"` field type. Determines whether the color field can accept XNA Color names rather than only numerical colors.
+    Used with the `"color"` field type. Determines whether the `"color"` field can accept XNA Color names rather than only numerical colors. Defaults to `false`.
+
 
 ## Rendering
 
-
+- `sprite(room, entity, viewport):sprite or table`  
+  Used for custom sprite rendering. Returns either a drawable sprite or a list of sprites. Defaults to getting the sprite from `texture` if defined. Most of the time you'll 
+- `texture:string`  
+  `texture(room, entity):string`  
+  The path to the entity texture relative to `Atlases/Gameplay`. If not defined, will try to call `draw` if that is defined, otherwise will try to draw a `rectangle`.
+- `draw(room, entity, viewport)`  
+  Highly custom entity drawing. Usually bad for performance; not recommended.
+- `rectangle(room, entity, viewport):rectangle`  
+  Returns the rectangle used to display the entity. Only used if `sprite`, `texture`, and `draw` are not defined. Defaults to creating a rectangle using the entity's `width` and `height`. If the entity has no width and height, a fallback sprite will be used.
+- `justification:{number, number}`  
+  `justification(room, entity):{number, number}`  
+  Justification of the sprite along the X and Y axis. Must be a pair of numbers between 0 and 1. Determines the position of the sprite relative to the entity coordinates.
+- `offset:{integer, integer}`  
+  `offset(room, entity):{integer, integer}`  
+  X and Y offset of the sprite in pixels. Used to correctly align the sprite to look identical to in-game.
+- `scale:{integer, integer}`  
+  `scale(room, entity):{integer, integer}`  
+  X and Y scale of the sprite. Defaults to {1.0, 1.0}.
+- `rotation:number`  
+  `rotation(room, entity):number`  
+  Rotation of the sprite (in radians).
+- `depth:integer`  
+  `depth(room, entity, viewport):integer`  
+  Determines the render depth of the entity. Larger numbers are further back and smaller numbers are further forward. Negative numbers render in front of the player and positive numbers render behind the player entity. The player entity has a depth of `0`.
+- `color:{r, g, b} or {r, g, b, a}`  
+  `color(room, entity):{r, g, b} or {r, g, b, a}`  
+  Normalized color table. Determines the tint of the sprite or color of the rectangle. Defaults to `{1, 1, 1, 1}`.
+- `fillColor:{r, g, b} or {r, g, b, a}`  
+  `fillColor(room, entity):{r, g, b} or {r, g, b, a}`  
+  Normalized color table. Only used when drawing a `rectangle`. Determines the fill color of the rectangle. Defaults to `color`.
+- `borderColor:{r, g, b} or {r, g, b, a}`  
+  `borderColor(room, entity):{r, g, b} or {r, g, b, a}`  
+  Normalized color table. Only used when drawing a `rectangle`. Determines the border color of the rectangle. Defaults to `color`.
 
 ## Nodes
 
+For customizing node rendering, the same functions as in the [Rendering](#rendering) section are available, just with the term `node` in front. Behaviour is identical, with additional parameters.
+
+- `nodeSprite(room, entity, node, nodeIndex, viewport):sprite or table`
+- `nodeTexture:string`  
+  `nodeTexture(room, entity, node, nodeIndex, viewport):string`
+- `nodeDraw(room, entity, node, nodeIndex, viewport)`
+- `nodeRectangle(room, entity, node, nodeIndex, viewport):rectangle`
+- `nodeJustification:{number, number}`  
+  `nodeJustification(room, entity):{number, number}`
+- `nodeOffset:{integer, integer}`  
+  `nodeOffset(room, entity):{integer, integer}`
+- `nodeScale:{integer, integer}`  
+  `nodeScale(room, entity):{integer, integer}`
+- `nodeRotation:number`  
+  `nodeRotation(room, entity):number`
+- `nodeDepth:integer`  
+  `nodeDepth(room, entity, viewport):integer`
+- `nodeColor:{r, g, b} or {r, g, b, a}`  
+  `nodeColor(room, entity):{r, g, b} or {r, g, b, a}`
 
 
 ## Selections
