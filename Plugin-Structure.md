@@ -56,7 +56,23 @@ cameraOffset.placements = {
 return cameraOffset
 ```
 
-Data attributes can be customized to a great extent. Other fields are used to further change the behaviour of triggers, their attributes, nodes, and more. For details, refer to the [trigger documentation](Trigger-Plugins).
+Data attributes can be customized to a great extent. Other fields are used to further change the behaviour of triggers, their attributes, nodes, the way they render, and more. For details, refer to the [trigger documentation](Trigger-Plugins).
 
 ## Making an Entity
 
+An entity plugin is structurally identical to a trigger plugin, except that entities always have to specify how they are displayed, while trigger show as a rectangle by default.
+```lua
+local theoCrystalPedestal = {}
+
+theoCrystalPedestal.name = "theoCrystalPedestal"
+theoCrystalPedestal.depth = 8998
+theoCrystalPedestal.texture = "characters/theoCrystal/pedestal"
+theoCrystalPedestal.justification = {0.5, 1.0}
+theoCrystalPedestal.placements = {
+    name = "pedestal",
+}
+
+return theoCrystalPedestal
+```
+
+The purpose of `name` and `placements` is identical to what they do in [triggers](#making-a-trigger). `depth` specifies the render depth, a number used to determine which entities render above or below others. `texture` specifies the path to the entity texture relative to the `Atlases/Gameplay` directory. `justification` is a pair of numbers between 0 and 1 specifying where the centre of the entity lies. This is used to visually offset the `texture` so that it can look identical to what it looks like in-game.
