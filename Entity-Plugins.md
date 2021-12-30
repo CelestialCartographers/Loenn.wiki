@@ -6,11 +6,28 @@ Almost all functions are optional and should only be used to overwrite default b
 
 ## Table of contents
 
+- [The `entity` struct](#the-entity-struct)
 - [General](#general)
 - [Selections](#selections)
 - [Forms](#forms)
 - [Rendering](#rendering)
 - [Nodes](#nodes)
+
+***
+
+## The `entity` Struct
+
+Many functions specified below make use of the `entity` object. It contains a few important fields:
+- `_name:string`  
+  The name of the entity.
+- `_id:int`  
+  The entity ID.
+- `_type:string`  
+  The type of the object. Is always `"entity"`.
+- `nodes:table`  
+  A table of nodes belonging to the entity. Each node is a coordinate table in the form of `{x = 8, y = 8}`.
+
+In addition to these, the struct contains all data attributes defined in the placement used for the entity. Common fields are `x`, `y`, `width`, and `height`.
 
 ## General
 
@@ -58,7 +75,7 @@ Placement information consists of up to three fields:
 ## Selections
 
 - `selection(room, entity):rectangle, table of rectangles`  
-Used for fine control over selections. Returns the main selection rectangle and a table of all node selection rectangles. If no nodes are present, the second return value may be `nil` or an empty table. Often implemented using `utils.rectangle`.
+Used for fine control over selections. Returns the main selection rectangle and a table of all node selection rectangles. If no nodes are present, the second return value may be `nil` or an empty table. Often implemented using `utils.rectangle`. Defaults to `rectangle()` if defined, otherwise creates a rectangle based on entity width and height. If the entity has no width and height, the default rectangle will try to fully cover the drawable texture.
 
 ## Forms
 
