@@ -1,4 +1,4 @@
-Lönn is written in [Lua](https://lua.org/) using the [LÖVE](https://love2d.org/) engine. Consequently, all Lönn plugins are written in Lua (specifically, Lua 5.1). Within a plugin, you have access to the Lua standard library, the functions provided by LÖVE and [Selene](https://github.com/Vexatos/Selene/tree/lua5.1), as well as a number of utility functions provided by Lönn itself in the `utils` package. When developing plugins, it is always a good idea to refer to the [Lua reference manual](https://www.lua.org/manual/5.1/manual.html) when needed.
+Lönn is written in [Lua](https://lua.org/) using the [LÖVE](https://love2d.org/) engine. Consequently, all Lönn plugins are written in Lua (specifically, Lua 5.1). Within a plugin, you have access to the Lua standard library, the functions provided by LÖVE and [Selene](https://github.com/Vexatos/Selene/tree/lua5.1), as well as a number of [utility functions](Utility-Functions) provided by Lönn itself in the `utils` package. When developing plugins, it is always a good idea to refer to the [Lua reference manual](https://www.lua.org/manual/5.1/manual.html) when needed.
 
 ***
 
