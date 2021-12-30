@@ -62,7 +62,7 @@ Data attributes can be customized to a great extent. Other fields are used to fu
 
 ## Making an Entity
 
-An entity plugin is structurally identical to a trigger plugin, except that entities always have to specify how they are displayed, while trigger show as a rectangle by default.
+An entity plugin is structurally identical to a trigger plugin, except that entities always have to specify how they are displayed, while triggers render as a rectangle by default.
 ```lua
 local theoCrystalPedestal = {}
 
@@ -78,3 +78,36 @@ return theoCrystalPedestal
 ```
 
 The purpose of `name` and `placements` is identical to what they do in [triggers](#making-a-trigger). `depth` specifies the render depth, a number used to determine which entities render above or below others. `texture` specifies the path to the entity texture relative to the `Atlases/Gameplay` directory. `justification` is a pair of numbers between 0 and 1 specifying where the centre of the entity lies. This is used to visually offset the `texture` so that it can look identical to what it looks like in-game.
+
+Note that any value specified in a plugin as a _field_ may also be defined as a _function_ returning said field, allowing for greater customization. In the example below, the `texture` field is not a texture path but a function returning a texture path.
+
+```lua
+local refill = {}
+
+refill.name = "refill"
+refill.depth = -100
+refill.placements = {
+    {
+        name = "one_dash",
+        data = {
+            oneUse = false,
+            twoDash = false
+        }
+    },
+    {
+        name = "two_dashes",
+        data = {
+            oneUse = false,
+            twoDash = true
+        }
+    }
+}
+
+function refill.texture(room, entity)
+    return entity.twoDash and "objects/refillTwo/idle00" or "objects/refill/idle00"
+end
+
+return refill
+```
+
+Other fields are used to further change the behaviour of entities, their attributes, nodes, the way they render, and more. For details, refer to the [entity documentation](Entity-Plugins).
