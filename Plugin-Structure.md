@@ -20,7 +20,7 @@ Lönn expects to find specific data in such a table, depending on the type of pl
 - `ui/windows`
 - `ui/forms/fields`
 
-Among these, the `lang` directory is special as it contains your language files rather than Lönn plugins. Lönn will use the language file to make keys specified in your Lönn plugins more human-readable.
+Among these, the `lang` directory is special as it contains your [language files](Language-File-Format) rather than Lönn plugins. Lönn will use the language file to make keys specified in your Lönn plugins more human-readable.
 
 Within each subdirectory, you may create further subdirectories with any names you want, should you wish to organize your plugins.
 
@@ -38,7 +38,7 @@ birdPath.placements = {
 return birdPath
 ```
 
-The `name` refers to the name of the entity or trigger as defined in the mod. The `placements` table is what Lönn uses to create entries in the entity or trigger list in the placement tool. Each line in the list is considered its own placement, and a plugin may add more than one placement. If only one placement is added, the `name` in the placement refers to the key Lönn looks up in the language file to access the human-readable version of this placement's name which will be displayed in the placement list.
+The `name` refers to the name of the entity or trigger as defined in the mod. The `placements` table is what Lönn uses to create entries in the entity or trigger list in the placement tool. Each line in the list is considered its own placement, and a plugin may add more than one placement. If only one placement is added, the `name` in the placement refers to the key Lönn looks up in the [language file](Language-File-Format) to access the human-readable version of this placement's name which will be displayed in the placement list.
 
 If you want to have more than one placement for an entity or trigger, you make `placements` a table of tables, where each inner table has the same structure as the `placements` table in the example above.
 
