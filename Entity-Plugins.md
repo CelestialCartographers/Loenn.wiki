@@ -1,4 +1,6 @@
-Below is a list of all values that an entity plugin may contain.
+Below is a list of all fields that an entity plugin may contain. Some fields may contain either values directly, or a function returning an equivalent value.
+
+Almost all functions are optional and should only be used to overwrite default behaviour if necessary.
 
 ***
 
@@ -12,7 +14,41 @@ Below is a list of all values that an entity plugin may contain.
 
 ## General
 
+- `name:string`  
+The internal name of the entity as defined in the mod
+
+- `placements:table`  
+A table containing placement information. May either contain the information directly, or multiple tables of placement information, in case there is a need for multiple placements for a single entity.  
+Placement information consists of up to three fields:
+  - `name:string`  
+  The name of the placement. Used to look up human-readable text in the [language file](Language-File-Format).
+  - `placementType:string`  
+  May be `point`, `line`, or `rectangle`. Determines behaviour during placement. Will usually be guessed from other data.
+  - `data::table`  
+  Key-value pairs of entity attributes. Each key specifies an attribute name and its value determines the default value that that attribute will have upon placement.
+
+- `nodeLimits:{min, max}`  
+`nodeLimits(room, entity):{min, max}`  
+A pair of integers specifying the minimum and maximum number of nodes that this entity can have. Defaults to {0,0}. If the maximum value is `-1`, there is no upper limit.
+
+- `nodeVisibility:string`  
+`nodeVisibility(entity):string`  
+May be one of the strings `"never"`, `"selected"`, or `"always"`. Determines when the entity's nodes are to be rendered. Defaults to `"selected"`.  
+  - `"never"` Nodes are never visible.
+  - `"selected"` Nodes are visible when the entity is selected.
+  - `"always"` Nodes are always visible.
+- `nodeLineRenderType:string or false`  
+`nodeLineRenderType(entity):string or false`  
+May be `"line"`, `"fan"`, `"circle"`, or `false`. Determines how nodes are visually connected to the main entity. Defaults to `false`.
+  - `"line"` Each node is visually connected to the previous and next node in the list, forming a line.
+  - `"fan"` Each node is visually connected directly to the main entity.
+  - `"circle"` Used with a single-noded entity. Node spans a circle around the main entity.
+  - `false` Nodes are not visually connected to the main entity.
+
 ## Selections
+
+- `selection(room, entity):rectangle, table of rectangles`  
+Used for fine control over selections. Returns the main selection rectangle and a table of all node selection rectangles. If no nodes are present, the second return value may be `nil` or an empty table. Often implemented using `utils.rectangle`.
 
 ## Forms
 
