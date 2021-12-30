@@ -8,10 +8,10 @@ Almost all functions are optional and should only be used to overwrite default b
 
 - [The `entity` struct](#the-entity-struct)
 - [General](#general)
-- [Selections](#selections)
 - [Forms](#forms)
 - [Rendering](#rendering)
 - [Nodes](#nodes)
+- [Selections](#selections)
 
 ***
 
@@ -20,7 +20,7 @@ Almost all functions are optional and should only be used to overwrite default b
 Many functions specified below make use of the `entity` object. It contains a few important fields:
 - `_name:string`  
   The name of the entity.
-- `_id:int`  
+- `_id:integer`  
   The entity ID.
 - `_type:string`  
   The type of the object. Is always `"entity"`.
@@ -64,12 +64,46 @@ Placement information consists of up to three fields:
 - `canResize:{boolean, boolean}`  
   `canResize(room, entity):{boolean, boolean}`  
   A pair of booleans determining whether the entity can be resized along its horizontal and vertical axis, respectively. Defaults to `true` on the first value if the entity's placement has width and on the second value if the entity's placement has height, `false` otherwise.
-- `minimumSize:{int, int}`  
-  `minimumSize(room, entity):{int, int}`  
+- `minimumSize:{integer, integer}`  
+  `minimumSize(room, entity):{integer, integer}`  
   A pair of integers determining the minimum width and height in pixels that an entity may have. Defaults to `{8, 8}`.
-- `maximumSize:{int, int}`  
-  `maximumSize(room, entity):{int, int}`  
+- `maximumSize:{integer, integer}`  
+  `maximumSize(room, entity):{integer, integer}`  
   A pair of integers determining the maximum width and height in pixels that an entity may have. Defaults to infinity (`{math.huge, math.huge}`).
+
+
+## Forms
+
+- `ignoredFields:table`  
+  `ignoredFields(entity):table`  
+  A list of entity attributes that should not be displayed in the properties menu.
+- `fieldOrder:table`  
+  `fieldOrder(entity):table`  
+  A list of entity attributes specifying the order that these attributes will be displayed in in the properties menu. Any attribute not specified in this table will be added to the end of the menu in alphabetical order. Defaults to displaying `x`, `y`, `width` and `height` at the top.
+- `fieldInformation:table`  
+  `fieldInformation(entity):table`  
+  Key-value pairs of entity attributes. Each key is an attribute name as specified in the placement `data` and its value is a table specifying additional metadata relevant for displaying the attribute's value.
+  - `fieldType:string`  
+    Determines the type of field used to display and validate the attribute. May be `"integer"`, `"color"`, `"boolean"`, `"number"`, or `"string"`. Only `"integer"` and `"color"` are usually useful as the other types will typically be guessed from the attribute's current value.
+  - `minimumValue:number or integer`  
+    Used with the `"integer"` and `"number"` field types. Determines the minimum allowed value for that attribute. Defaults to negative infinity (`-math.huge`)
+  - `maximumValue:number or integer`  
+    Used with the `"integer"` and `"number"` field types. Determines the minimum allowed value for that attribute. Defaults to positive infinity (`math.huge`)
+  - `validator(string):boolean`  
+    Used with the `"string"` field type. Returns `true` if the input string is valid for the attribute. Defaults to accepting any string.
+  - `valueTransformer(string):string`  
+    Used with the `"string"` field type. Converts the string from what is displayed in property field into the stored attribute data. Defaults to the identity.
+  - `displayTransformer(string):string`  
+    Used with the `"string"` field type. Converts the string from the the stored attribute data into a string used for display in the property field. Defaults to the identity.
+  - `allowXNAColors:boolean`  
+    Used with the `"color"` field type. Determines whether the color field can accept XNA Color names rather than only numerical colors.
+
+## Rendering
+
+
+
+## Nodes
+
 
 
 ## Selections
@@ -97,8 +131,3 @@ Placement information consists of up to three fields:
 - `updateMoveSelection(room, entity, node, selection, offsetX, offsetY)`  
   Overwrites move selection update. Allows manually changing the selection rectangle after a move. `node` is the node index, an index of `0` means the entity itself.
 
-## Forms
-
-## Rendering
-
-## Nodes
