@@ -79,7 +79,7 @@ return theoCrystalPedestal
 
 The purpose of `name` and `placements` is identical to what they do in [triggers](#making-a-trigger). `depth` specifies the render depth, a number used to determine which entities render above or below others. `texture` specifies the path to the entity texture relative to the `Atlases/Gameplay` directory. `justification` is a pair of numbers between 0 and 1 specifying where the centre of the entity lies. This is used to visually offset the `texture` so that it can look identical to what it looks like in-game.
 
-Note that any value specified in a plugin as a _field_ may also be defined as a _function_ returning said field, allowing for greater customization. In the example below, the `texture` field is not a texture path but a function returning a texture path.
+Note that any field specified in a plugin as a _value_ may also be defined as a _function_ returning said field, allowing for greater customization. In the example below, the `texture` field is not a texture path but a function returning a texture path depending on the entity's attributes. The exact function signatures may be found in the [entity documentation](Entity-Plugins). This example also shows how to create multiple placements for a single entity.
 
 ```lua
 local refill = {}
