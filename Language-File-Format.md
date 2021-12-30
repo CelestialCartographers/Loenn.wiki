@@ -15,7 +15,17 @@ Entries always follow a certain pattern of keywords, separated by dots, that Lö
 
 - `placements.name` can be added for each specified placement. It is followed by the `placement` name defined in the plugin. The value of this entry is the text that will show up in the placement list.
 - `placements.description` can be added for each specified placement. It is followed by the `placement` name defined in the plugin. The value of this entry is the text that will show up in a tooltip when you hover over the placement in the placement list.
-- `attributes.name` can be added for each data attribute of the entity or trigger. The value of this entry is the text that will be displayed in the entity's or trigger's properties window. If this entry isn't present for a certain attribute, a best guess will be made to make the attribute name human-readable. It is strongly recommended to add this entry for every attribute.
+- `attributes.name` can be added for each data attribute of the entity or trigger. The value of this entry is the text that will be displayed in the entity's or trigger's properties window. If this entry isn't present for a certain attribute, a best guess will be made to make the attribute name human-readable.
 - `attributes.description` can be added for each data attribute of the entity or trigger. The value of this entry is the text that will show up in a tooltip when you hover over the attribute name in the entity's or trigger's properties window.
+
+```lang
+# Switch Gate
+entities.switchGate.placements.name.block=Switch Gate (Stone)
+entities.switchGate.placements.name.mirror=Switch Gate (Mirror)
+entities.switchGate.placements.name.temple=Switch Gate (Temple)
+entities.switchGate.placements.name.stars=Switch Gate (Moon)
+entities.switchGate.attributes.description.persistent=Will stay open once activated, even if the player dies.
+entities.switchGate.attributes.description.sprite=Changes the visual appearance of the switch gate.
+```
 
 If you write your own tool, scene, window, or form, you may use custom entry formats specific to your needs.
