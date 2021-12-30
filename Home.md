@@ -6,5 +6,5 @@ Make sure to **check out the sidebar on the right** for a list of guides and ref
 
 ## Common Topics
 - [Basic Plugin Structure](Plugin-Structure)
-- [Adding Entities](Entities)
-- [Adding Triggers](Triggers)
+- [Adding Entities](Entity-Plugins)
+- [Adding Triggers](Trigger-Plugins)
