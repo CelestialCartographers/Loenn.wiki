@@ -25,7 +25,7 @@ Many functions specified below make use of the `entity` object. It contains a fe
 - `_type:string`  
   The type of the object. Is always `"entity"`.
 - `nodes:table`  
-  A table of nodes belonging to the entity. Each node is a coordinate table in the form of `{x = 8, y = 8}`.
+  A table of nodes belonging to the entity. Each `node` is a coordinate table in pixels in the form of `{x = 8, y = 8}`.
 
 In addition to these, the struct contains all data attributes defined in the placement used for the entity. Common fields are `x`, `y`, `width`, and `height`.
 
@@ -75,7 +75,15 @@ Placement information consists of up to three fields:
 ## Selections
 
 - `selection(room, entity):rectangle, table of rectangles`  
-Used for fine control over selections. Returns the main selection rectangle and a table of all node selection rectangles. If no nodes are present, the second return value may be `nil` or an empty table. Often implemented using `utils.rectangle`. Defaults to `rectangle()` if defined, otherwise creates a rectangle based on entity width and height. If the entity has no width and height, the default rectangle will try to fully cover the drawable texture.
+  Used for fine control over selections. Returns the main selection rectangle and a table of all node selection rectangles. If no nodes are present, the second return value may be `nil` or an empty table. Often implemented using `utils.rectangle`. Defaults to `rectangle()` if defined, otherwise creates a rectangle based on entity width and height. If the entity has no width and height, the default rectangle will try to fully cover the drawable texture.
+- `onNodeAdded(room, entity, node)`  
+  Callback that is run whenever a new node is added to the entity. `node` is the node index.
+- `nodeAdded(room, entity, node):boolean`  
+  Overwrites node-adding behaviour. Allows manually modifying `entity.nodes`. `node` is the node index. Returns `true` if a node has been successfully added, `false` otherwise.
+- `onDelete(room, entity, node)`  
+  Callback that is run whenever an entity or node is deleted. `node` is the node index, an index of `0` means the entity itself.
+- `delete(room, entity, node):boolean`  
+  Overwrites deletion behaviour. `node` is the node index, an index of `0` means the entity itself. Returns `true` if the object has been successfully deleted, `false` otherwise.
 
 ## Forms
 
