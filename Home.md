@@ -8,3 +8,7 @@ Make sure to **check out the sidebar on the right** for a list of guides and ref
 - [Basic Plugin Structure](Plugin-Structure)
 - [Adding Entities](Entity-Plugins)
 - [Adding Triggers](Trigger-Plugins)
+
+# Contributing
+
+This wiki is far from complete and anyone can help! If you know how to write plugins for Lönn and are interested in writing a guide on a specific topic, feel free to do so! If you find incomplete documentation, feel free to add to it!
