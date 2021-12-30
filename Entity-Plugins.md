@@ -92,7 +92,7 @@ Placement information consists of up to three fields:
   - `validator(string):boolean`  
     Used with the `"string"` field type. Returns `true` if the input string is valid for the attribute. Defaults to accepting any string.
   - `valueTransformer(string):string`  
-    Used with the `"string"` field type. Converts the string from what is displayed in property field into the stored attribute data. Defaults to the identity.
+    Used with the `"string"` field type. Converts the string from what is displayed in the property field into the stored attribute data. Defaults to the identity.
   - `displayTransformer(string):string`  
     Used with the `"string"` field type. Converts the string from the the stored attribute data into a string used for display in the property field. Defaults to the identity.
   - `options:table`  
