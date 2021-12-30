@@ -1,5 +1,6 @@
 ## Meta
 [**Home**](Home)  
+[**Contributing**](Home#Contributing)  
 
 ## General
 [**Plugin Structure**](Plugin-Structure)  
