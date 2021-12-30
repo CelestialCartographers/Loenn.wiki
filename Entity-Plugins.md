@@ -84,6 +84,18 @@ Placement information consists of up to three fields:
   Callback that is run whenever an entity or node is deleted. `node` is the node index, an index of `0` means the entity itself.
 - `delete(room, entity, node):boolean`  
   Overwrites deletion behaviour. `node` is the node index, an index of `0` means the entity itself. Returns `true` if the object has been successfully deleted, `false` otherwise.
+- `onResize(room, entity, offsetX, offsetY, directionX, directionY)`  
+  Callback that is run whenever an entity is being resized.
+- `resize(room, entity, offsetX, offsetY, directionX, directionY):boolean`  
+  Overwrites resizing behaviour. Returns `true` if any changes have been made, `false` otherwise.
+- `updateResizeSelection(room, entity, node, selection, offsetX, offsetY, directionX, directionY)`  
+  Overwrites resize selection update. Allows manually changing the selection rectangle after a resize. `node` is the node index, an index of `0` means the entity itself.
+- `onMove(room, entity, node, offsetX, offsetY)`  
+  Callback that is run whenever an entity or node is being moved. `node` is the node index, an index of `0` means the entity itself.
+- `move(room, entity, node, offsetX, offsetY)`  
+  Overwrites moving behaviour. Allows manually modifying entity or node coordinates on move. `node` is the node index, an index of `0` means the entity itself.
+- `updateMoveSelection(room, entity, node, selection, offsetX, offsetY)`  
+  Overwrites move selection update. Allows manually changing the selection rectangle after a move. `node` is the node index, an index of `0` means the entity itself.
 
 ## Forms
 
