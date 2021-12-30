@@ -8,7 +8,7 @@ Almost all functions are optional and should only be used to overwrite default b
 
 - [The `entity` struct](#the-entity-struct)
 - [General](#general)
-- [Attribute Fields](#forms)
+- [Attribute Fields](#attribute-fields)
 - [Rendering](#rendering)
 - [Nodes](#nodes)
 - [Selections](#selections)
