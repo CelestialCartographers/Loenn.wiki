@@ -18,7 +18,7 @@ Almost all functions are optional and should only be used to overwrite default b
 The internal name of the entity as defined in the mod
 
 - `placements:table`  
-A table containing placement information. May either contain the information directly, or multiple tables of placement information, in case there is a need for multiple placements for a single entity.  
+  A table containing placement information. May either contain the information directly, or multiple tables of placement information, in case there is a need for multiple placements for a single entity.  
 Placement information consists of up to three fields:
   - `name:string`  
   The name of the placement. Used to look up human-readable text in the [language file](Language-File-Format).
@@ -28,22 +28,32 @@ Placement information consists of up to three fields:
   Key-value pairs of entity attributes. Each key specifies an attribute name and its value determines the default value that that attribute will have upon placement.
 
 - `nodeLimits:{min, max}`  
-`nodeLimits(room, entity):{min, max}`  
-A pair of integers specifying the minimum and maximum number of nodes that this entity can have. Defaults to {0,0}. If the maximum value is `-1`, there is no upper limit.
+  `nodeLimits(room, entity):{min, max}`  
+  A pair of integers specifying the minimum and maximum number of nodes that this entity can have. Defaults to {0,0}. If the maximum value is `-1`, there is no upper limit.
 
 - `nodeVisibility:string`  
-`nodeVisibility(entity):string`  
-May be one of the strings `"never"`, `"selected"`, or `"always"`. Determines when the entity's nodes are to be rendered. Defaults to `"selected"`.  
+  `nodeVisibility(entity):string`  
+  May be one of the strings `"never"`, `"selected"`, or `"always"`. Determines when the entity's nodes are to be rendered. Defaults to `"selected"`.  
   - `"never"` Nodes are never visible.
   - `"selected"` Nodes are visible when the entity is selected.
   - `"always"` Nodes are always visible.
 - `nodeLineRenderType:string or false`  
-`nodeLineRenderType(entity):string or false`  
-May be `"line"`, `"fan"`, `"circle"`, or `false`. Determines how nodes are visually connected to the main entity. Defaults to `false`.
+  `nodeLineRenderType(entity):string or false`  
+  May be `"line"`, `"fan"`, `"circle"`, or `false`. Determines how nodes are visually connected to the main entity. Defaults to `false`.
   - `"line"` Each node is visually connected to the previous and next node in the list, forming a line.
   - `"fan"` Each node is visually connected directly to the main entity.
   - `"circle"` Used with a single-noded entity. Node spans a circle around the main entity.
   - `false` Nodes are not visually connected to the main entity.
+- `canResize:{boolean, boolean}`  
+  `canResize(room, entity):{boolean, boolean}`  
+  A pair of booleans determining whether the entity can be resized along its horizontal and vertical axis, respectively. Defaults to `true` on the first value if the entity's placement has width and on the second value if the entity's placement has height, `false` otherwise.
+- `minimumSize:{int, int}`  
+  `minimumSize(room, entity):{int, int}`  
+  A pair of integers determining the minimum width and height in pixels that an entity may have. Defaults to `{8, 8}`.
+- `maximumSize:{int, int}`  
+  `maximumSize(room, entity):{int, int}`  
+  A pair of integers determining the maximum width and height in pixels that an entity may have. Defaults to infinity (`{math.huge, math.huge}`).
+
 
 ## Selections
 
