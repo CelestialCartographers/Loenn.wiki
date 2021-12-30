@@ -1,4 +1,4 @@
-Lönn is written in [Lua](https://lua.org/) using the [LÖVE](https://love2d.org/) engine. Consequently, all Lönn plugins are written in Lua (specifically, Lua 5.1). Within a plugin, you have access to the Lua standard library, the functions provided by LÖVE and [Selene](https://github.com/Vexatos/Selene/tree/lua5.1), as well as a number of utility functions provided by Lönn itself in the `utils` package.
+Lönn is written in [Lua](https://lua.org/) using the [LÖVE](https://love2d.org/) engine. Consequently, all Lönn plugins are written in Lua (specifically, Lua 5.1). Within a plugin, you have access to the Lua standard library, the functions provided by LÖVE and [Selene](https://github.com/Vexatos/Selene/tree/lua5.1), as well as a number of utility functions provided by Lönn itself in the `utils` package. When developing plugins, it is always a good idea to refer to the [Lua reference manual](https://www.lua.org/manual/5.1/manual.html) when needed.
 
 ***
 
@@ -21,4 +21,42 @@ Lönn expects to find specific data in such a table, depending on the type of pl
 - `ui/forms/fields`
 
 Among these, the `lang` directory is special as it contains your language files rather than Lönn plugins. Lönn will use the language file to make keys specified in your Lönn plugins more human-readable.
+
+## Making a Trigger
+
+The most basic trigger contains two things:
+```lua
+local birdPath = {}
+
+birdPath.name = "birdPathTrigger"
+birdPath.placements = {
+    name = "bird_path"
+}
+
+return birdPath
+```
+
+The `name` refers to the name of the entity or trigger as defined in the mod. The `placements` table is what Lönn uses to create entries in the entity or trigger list in the placement tool. Each line in the list is considered its own placement, and a plugin may add more than one placement. If only one placement is added, the `name` in the placement refers to the key Lönn looks up in the language file to access the human-readable version of this placement's name which will be displayed in the placement list.
+
+If you want to have more than one placement for an entity or trigger, you make `placements` a table of tables, where each inner table has the same structure as the `placements` table in the example above.
+
+Another thing that a placement usually contains is `data`, which specifies the default attributes that the entity or trigger is placed with. It also specifies the names of the attributes (as the keys of the `data` table). These keys will also be looked up in the language file, but should not language entry be found, a best guess will be made to humanize the attribute name.
+```lua
+local cameraOffset = {}
+
+cameraOffset.name = "cameraOffsetTrigger"
+cameraOffset.placements = {
+    name = "camera_offset",
+    data = {
+        cameraX = 0.0,
+        cameraY = 0.0
+    }
+}
+
+return cameraOffset
+```
+
+Data attributes can be customized to a great extent. Other fields are used to further change the behaviour of triggers, their attributes, nodes, and more. For details, refer to the [trigger documentation](Trigger-Plugins).
+
+## Making an Entity
 
