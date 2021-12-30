@@ -5,6 +5,6 @@ This wiki houses the technical documentation for Lönn, and should serve as a re
 Make sure to **check out the sidebar on the right** for a list of guides and reference pages.
 
 ## Common Topics
-- [Basic Plugin Structure](Basic-Plugin-Structure)
+- [Basic Plugin Structure](Plugin-Structure)
 - [Adding Entities](Entities)
 - [Adding Triggers](Triggers)
