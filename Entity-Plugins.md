@@ -23,7 +23,7 @@ Many functions specified below make use of the `entity` object. It contains a fe
 - `_id:integer`  
   The entity ID.
 - `_type:string`  
-  The type of the object. Is always `"entity"`.
+  The type of the object. This is always `"entity"`.
 - `nodes:table`  
   A table of nodes belonging to the entity. Each `node` is a coordinate table in pixels in the form of `{x = 8, y = 8}`.
 
