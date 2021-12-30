@@ -22,6 +22,8 @@ Lönn expects to find specific data in such a table, depending on the type of pl
 
 Among these, the `lang` directory is special as it contains your language files rather than Lönn plugins. Lönn will use the language file to make keys specified in your Lönn plugins more human-readable.
 
+Within each subdirectory, you may create further subdirectories, should you wish to organize your plugins.
+
 ## Making a Trigger
 
 The most basic trigger contains two things:
