@@ -60,6 +60,8 @@ return cameraOffset
 
 Data attributes can be customized to a great extent. Other fields are used to further change the behaviour of triggers, their attributes, nodes, the way they render, and more. For details, refer to the [trigger documentation](Trigger-Plugins).
 
+The best way to learn is to learn from examples! Refer to [existing trigger plugins](https://github.com/CelestialCartographers/Loenn/tree/master/src/triggers) for what you can do.
+
 ## Making an Entity
 
 An entity plugin is structurally identical to a trigger plugin, except that entities always have to specify how they are displayed, while triggers render as a rectangle by default.
@@ -111,3 +113,6 @@ return refill
 ```
 
 Other fields are used to further change the behaviour of entities, their attributes, nodes, the way they render, and more. For details, refer to the [entity documentation](Entity-Plugins).
+
+
+The best way to learn is to learn from examples! Refer to [existing entity plugins](https://github.com/CelestialCartographers/Loenn/tree/master/src/entities) for what you can do.
