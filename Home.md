@@ -6,8 +6,8 @@ Make sure to **check out the sidebar on the right** for a list of guides and ref
 
 ## Common Topics
 - [Basic Plugin Structure](Plugin-Structure)
-- [Adding Entities](Plugin-Structure#making-an-entity)
 - [Adding Triggers](Plugin-Structure#making-a-trigger)
+- [Adding Entities](Plugin-Structure#making-an-entity)
 
 # Contributing
 
