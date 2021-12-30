@@ -8,7 +8,7 @@ Almost all functions are optional and should only be used to overwrite default b
 
 - [The `trigger` struct](#the-trigger-struct)
 - [General](#general)
-- [Forms](#forms)
+- [Attribute Fields](#attribute-fields)
 
 ***
 
@@ -60,7 +60,7 @@ Placement information consists of up to three fields:
   - `false` Nodes are not visually connected to the main trigger.
 
 
-## Forms
+## Attribute Fields
 
 - `ignoredFields:table`  
   `ignoredFields(trigger):table`  
