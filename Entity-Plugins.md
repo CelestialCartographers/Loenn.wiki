@@ -166,24 +166,24 @@ For customizing node rendering, the same functions as in the [Rendering](#render
 
 - `selection(room, entity):rectangle, table of rectangles`  
   Used for fine control over selections. Returns the main selection rectangle and a table of all node selection rectangles. If no nodes are present, the second return value may be `nil` or an empty table. Often implemented using `utils.rectangle`. Defaults to `rectangle()` if defined, otherwise creates a rectangle based on entity width and height. If the entity has no width and height, the default rectangle will try to fully cover the drawable texture.
-- `onNodeAdded(room, entity, node)`  
-  Callback that is run whenever a new node is added to the entity. `node` is the node index.
-- `nodeAdded(room, entity, node):boolean`  
-  Overwrites node-adding behaviour. Allows manually modifying `entity.nodes`. `node` is the node index. Returns `true` if a node has been successfully added, `false` otherwise.
-- `onDelete(room, entity, node)`  
-  Callback that is run whenever an entity or node is deleted. `node` is the node index, an index of `0` means the entity itself.
-- `delete(room, entity, node):boolean`  
-  Overwrites deletion behaviour. `node` is the node index, an index of `0` means the entity itself. Returns `true` if the object has been successfully deleted, `false` otherwise.
+- `onNodeAdded(room, entity, nodeIndex)`  
+  Callback that is run whenever a new node is added to the entity.
+- `nodeAdded(room, entity, nodeIndex):boolean`  
+  Overwrites node-adding behaviour. Allows manually modifying `entity.nodes`. Returns `true` if a node has been successfully added, `false` otherwise.
+- `onDelete(room, entity, nodeIndex)`  
+  Callback that is run whenever an entity or node is deleted. A node index of `0` means the entity itself.
+- `delete(room, entity, nodeIndex):boolean`  
+  Overwrites deletion behaviour. A node index of `0` means the entity itself. Returns `true` if the object has been successfully deleted, `false` otherwise.
 - `onResize(room, entity, offsetX, offsetY, directionX, directionY)`  
   Callback that is run whenever an entity is being resized.
 - `resize(room, entity, offsetX, offsetY, directionX, directionY):boolean`  
   Overwrites resizing behaviour. Returns `true` if any changes have been made, `false` otherwise.
-- `updateResizeSelection(room, entity, node, selection, offsetX, offsetY, directionX, directionY)`  
-  Overwrites resize selection update. Allows manually changing the selection rectangle after a resize. `node` is the node index, an index of `0` means the entity itself.
-- `onMove(room, entity, node, offsetX, offsetY)`  
-  Callback that is run whenever an entity or node is being moved. `node` is the node index, an index of `0` means the entity itself.
-- `move(room, entity, node, offsetX, offsetY)`  
-  Overwrites moving behaviour. Allows manually modifying entity or node coordinates on move. `node` is the node index, an index of `0` means the entity itself.
-- `updateMoveSelection(room, entity, node, selection, offsetX, offsetY)`  
-  Overwrites move selection update. Allows manually changing the selection rectangle after a move. `node` is the node index, an index of `0` means the entity itself.
+- `updateResizeSelection(room, entity, nodeIndex, selection, offsetX, offsetY, directionX, directionY)`  
+  Overwrites resize selection update. Allows manually changing the selection rectangle after a resize. A node index of `0` means the entity itself.
+- `onMove(room, entity, nodeIndex, offsetX, offsetY)`  
+  Callback that is run whenever an entity or node is being moved. A node index of `0` means the entity itself.
+- `move(room, entity, nodeIndex, offsetX, offsetY)`  
+  Overwrites moving behaviour. Allows manually modifying entity or node coordinates on move. A node index of `0` means the entity itself.
+- `updateMoveSelection(room, entity, nodeIndex, selection, offsetX, offsetY)`  
+  Overwrites move selection update. Allows manually changing the selection rectangle after a move. A node index of `0` means the entity itself.
 
