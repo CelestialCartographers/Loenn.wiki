@@ -1,4 +1,4 @@
-Lönn supports writing custom libraries and putting them in the `libraries` folder. Any plugin will be able to access and use the functions defined in those libraries, even plugins from other mods (your mod will have to add those mods as dependencies, of course). This enables the release of "helper" plugins that assist with the making of other Lönn plugins.
+Lönn supports writing custom libraries and putting them in the `libraries` folder. Any plugin will be able to access and use the functions defined in those libraries, even plugins from other mods (any mod using such a library will have to add the mods containing the library as a dependency, of course). This enables the release of "helper" plugins that assist with the making of other Lönn plugins.
 
 The structure of a library is identical to the structure of any other Lua library. You can access a library by using `mods.requireFromPlugin()`:
 ```lua
