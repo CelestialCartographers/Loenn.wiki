@@ -8,7 +8,6 @@ triggers.birdPathTrigger.placements.name.bird_path=Bird Path
 
 # Complete Area (Everest)
 triggers.everest/completeAreaTrigger.placements.name.complete_area=Complete Area
-
 ```
 
 Entries always follow a certain pattern of keywords, separated by dots, that Lönn uses to look up the entry. For entity and trigger plugins, the first part should be `entities` or `triggers`, respectively. Following that comes the full internal `name` of the entity or trigger. After that, there are a number of entries available:
