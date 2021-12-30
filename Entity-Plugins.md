@@ -8,7 +8,7 @@ Almost all functions are optional and should only be used to overwrite default b
 
 - [The `entity` struct](#the-entity-struct)
 - [General](#general)
-- [Forms](#forms)
+- [Attribute Fields](#forms)
 - [Rendering](#rendering)
 - [Nodes](#nodes)
 - [Selections](#selections)
@@ -72,7 +72,7 @@ Placement information consists of up to three fields:
   A pair of integers determining the maximum width and height in pixels that an entity may have. Defaults to infinity (`{math.huge, math.huge}`).
 
 
-## Forms
+## Attribute Fields
 
 - `ignoredFields:table`  
   `ignoredFields(entity):table`  
