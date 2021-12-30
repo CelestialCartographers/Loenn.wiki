@@ -11,4 +11,4 @@ Make sure to **check out the sidebar on the right** for a list of guides and ref
 
 # Contributing
 
-This wiki is far from complete and anyone can help! If you know how to write plugins for Lönn and are interested in writing a guide on a specific topic, feel free to do so! If you find incomplete documentation, feel free to add to it!
+This wiki is far from complete and anyone can help! If you know how to write plugins for Lönn and are interested in writing a guide on a specific topic, feel free to do so! If you find incomplete documentation, feel free to add to it! A number of currently incomplete topics can be found on the sidebar to the right. If you'd like to help with those, we would greatly appreciate it.
