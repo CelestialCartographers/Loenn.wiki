@@ -28,3 +28,9 @@ entities.switchGate.attributes.description.sprite=Changes the visual appearance 
 ```
 
 If you write your own tool, scene, window, or form, you may use custom entry formats specific to your needs.
+
+To make your mod name appear in the names of your placements, you have to set your mod name.
+```lang
+# makes [Test Mod] appear after every placement from TestMod
+mods.TestMod.name=Test Mod
+```
