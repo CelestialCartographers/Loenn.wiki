@@ -167,21 +167,21 @@ For customizing node rendering, the same functions as in the [Rendering](#render
 - `selection(room, entity):rectangle, table of rectangles`  
   Used for fine control over selections. Returns the main selection rectangle and a table of all node selection rectangles. If no nodes are present, the second return value may be `nil` or an empty table. Often implemented using `utils.rectangle`. Defaults to `rectangle()` if defined, otherwise creates a rectangle based on entity width and height. If the entity has no width and height, the default rectangle will try to fully cover the drawable texture.
 - `onNodeAdded(room, entity, nodeIndex)`  
-  Callback that is run whenever a new node is added to the entity.
+  Callback that is run whenever a new node is added to the entity. Return false to cancel the action.
 - `nodeAdded(room, entity, nodeIndex):boolean`  
   Overwrites node-adding behaviour. Allows manually modifying `entity.nodes`. Returns `true` if a node has been successfully added, `false` otherwise.
 - `onDelete(room, entity, nodeIndex)`  
-  Callback that is run whenever an entity or node is deleted. A node index of `0` means the entity itself.
+  Callback that is run whenever an entity or node is deleted. A node index of `0` means the entity itself. Return false to cancel the action.
 - `delete(room, entity, nodeIndex):boolean`  
   Overwrites deletion behaviour. A node index of `0` means the entity itself. Returns `true` if the object has been successfully deleted, `false` otherwise.
 - `onResize(room, entity, offsetX, offsetY, directionX, directionY)`  
-  Callback that is run whenever an entity is being resized.
+  Callback that is run whenever an entity is being resized. Return false to cancel the action.
 - `resize(room, entity, offsetX, offsetY, directionX, directionY):boolean`  
   Overwrites resizing behaviour. Returns `true` if any changes have been made, `false` otherwise.
 - `updateResizeSelection(room, entity, nodeIndex, selection, offsetX, offsetY, directionX, directionY)`  
   Overwrites resize selection update. Allows manually changing the selection rectangle after a resize. A node index of `0` means the entity itself.
 - `onMove(room, entity, nodeIndex, offsetX, offsetY)`  
-  Callback that is run whenever an entity or node is being moved. A node index of `0` means the entity itself.
+  Callback that is run whenever an entity or node is being moved. A node index of `0` means the entity itself. Return false to cancel the action.
 - `move(room, entity, nodeIndex, offsetX, offsetY)`  
   Overwrites moving behaviour. Allows manually modifying entity or node coordinates on move. A node index of `0` means the entity itself.
 - `updateMoveSelection(room, entity, nodeIndex, selection, offsetX, offsetY)`  
