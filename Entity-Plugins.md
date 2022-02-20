@@ -106,7 +106,7 @@ Placement information consists of up to three fields:
 ## Rendering
 
 - `sprite(room, entity, viewport):sprite or table`  
-  Used for custom sprite rendering. Returns either a drawable sprite or a list of sprites. Defaults to getting the sprite from `texture` if defined. Most of the time you'll 
+  Used for custom sprite rendering. Returns either a drawable sprite or a list of sprites. Defaults to getting the sprite from `texture` if defined. Most of the time you'll want to define this one.
 - `texture:string`  
   `texture(room, entity):string`  
   The path to the entity texture relative to `Atlases/Gameplay`. If not defined, will try to call `draw` if that is defined, otherwise will try to draw a `rectangle`.
