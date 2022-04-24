@@ -19,6 +19,7 @@ Lönn expects to find specific data in such a table, depending on the type of pl
 - `scenes`
 - `ui/windows`
 - `ui/forms/fields`
+- `ui/themes`
 
 Among these, the `lang` directory is special as it contains your [language files](Language-File-Format) rather than Lönn plugins. Lönn will use the language file to make keys specified in your Lönn plugins more human-readable.
 
