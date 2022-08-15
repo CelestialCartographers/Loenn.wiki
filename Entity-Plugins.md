@@ -88,7 +88,7 @@ Placement information consists of up to three fields:
   - `minimumValue:integer or number`  
     Used with the `"integer"` and `"number"` field types. Determines the minimum allowed value for that attribute. Defaults to negative infinity (`-math.huge`)
   - `maximumValue:integer or number`  
-    Used with the `"integer"` and `"number"` field types. Determines the minimum allowed value for that attribute. Defaults to positive infinity (`math.huge`)
+    Used with the `"integer"` and `"number"` field types. Determines the maximum allowed value for that attribute. Defaults to positive infinity (`math.huge`)
   - `validator(string):boolean`  
     Used with the `"string"` field type. Returns `true` if the input string is valid for the attribute. Defaults to accepting any string.
   - `valueTransformer(string):string`  
