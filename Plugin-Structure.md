@@ -21,7 +21,7 @@ Lönn expects to find specific data in such a table, depending on the type of pl
 - `ui/forms/fields`
 - `ui/themes`
 
-Among these, the `lang` directory is special as it contains your [language files](Language-File-Format) rather than Lönn plugins. Lönn will use the language file to make keys specified in your Lönn plugins more human-readable. **Defining the placement names in the language file is required for entity and trigger placements to appear.**
+Among these, the `lang` directory is special as it contains your [language files](Language-File-Format) rather than Lönn plugins. Lönn will use the language file to make keys specified in your Lönn plugins more human-readable. **Defining the placement names in the language file is required for entity and trigger placements to appear with a sensible name, and makes sure they will appear properly on the [Custom Entity List](https://max480-random-stuff.appspot.com/celeste/custom-entity-catalog).**
 
 Within each subdirectory, you may create further subdirectories with any names you want, should you wish to organize your plugins.
 
@@ -39,7 +39,7 @@ birdPath.placements = {
 return birdPath
 ```
 
-The `name` refers to the name of the entity or trigger as defined in the mod. The `placements` table is what Lönn uses to create entries in the entity or trigger list in the placement tool. Each line in the list is considered its own placement, and a plugin may add more than one placement. If only one placement is added, the `name` in the placement refers to the key Lönn looks up in the [language file](Language-File-Format) to access the human-readable version of this placement's name which will be displayed in the placement list. If there is no matching language file key, the placement will not be displayed.
+The `name` refers to the name of the entity or trigger as defined in the mod. The `placements` table is what Lönn uses to create entries in the entity or trigger list in the placement tool. Each line in the list is considered its own placement, and a plugin may add more than one placement. If only one placement is added, the `name` in the placement refers to the key Lönn looks up in the [language file](Language-File-Format) to access the human-readable version of this placement's name which will be displayed in the placement list. If there is no matching language file key, the placement will be displayed with a fallback name.
 
 If you want to have more than one placement for an entity or trigger, you make `placements` a table of tables, where each inner table has the same structure as the `placements` table in the example above.
 
@@ -80,7 +80,7 @@ theoCrystalPedestal.placements = {
 return theoCrystalPedestal
 ```
 
-The purpose of `name` and `placements` is identical to what they do in [triggers](#making-a-trigger), including the language file requirement. `depth` specifies the render depth, a number used to determine which entities render above or below others. `texture` specifies the path to the entity texture relative to the `Atlases/Gameplay` directory. `justification` is a pair of numbers between 0 and 1 specifying where the centre of the entity lies. This is used to visually offset the `texture` so that it can look identical to what it looks like in-game.
+The purpose of `name` and `placements` is identical to what they do in [triggers](#making-a-trigger), including the language file usage. `depth` specifies the render depth, a number used to determine which entities render above or below others. `texture` specifies the path to the entity texture relative to the `Atlases/Gameplay` directory. `justification` is a pair of numbers between 0 and 1 specifying where the centre of the entity lies. This is used to visually offset the `texture` so that it can look identical to what it looks like in-game.
 
 Note that any field specified in a plugin as a _value_ may also be defined as a _function_ returning said field, allowing for greater customization. In the example below, the `texture` field is not a texture path but a function returning a texture path depending on the entity's attributes. The exact function signatures may be found in the [entity documentation](Entity-Plugins). This example also shows how to create multiple placements for a single entity.
 
