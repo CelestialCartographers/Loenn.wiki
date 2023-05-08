@@ -94,7 +94,7 @@ Placement information consists of up to three fields:
   - `valueTransformer(string):string`  
     Used with the `"string"` field type. Converts the string from what is displayed in the property field into the stored attribute data. Defaults to the identity.
   - `displayTransformer(string):string`  
-    Used with the `"string"` field type. Converts the string from the the stored attribute data into a string used for display in the property field. Defaults to the identity.
+    Used with the `"string"` field type. Converts the string from the stored attribute data into a string used for display in the property field. Defaults to the identity.
   - `options:table`  
     Used with any textfield-type field and turns it into a dropdown. Contains key-value pairs where each key is the option as displayed in the properties window and its value is the value written to the attribute. Options are sorted alphabetically. If custom order is needed, may also be a list of pairs in the form `{text, value}`.
   - `editable:boolean`  
