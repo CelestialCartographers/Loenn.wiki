@@ -105,7 +105,7 @@ Placement information consists of up to three fields:
   - `allowXNAColors:boolean`  
     Used with the `"color"` field type. Determines whether the `"color"` field can accept XNA Color names rather than only numerical colors. Defaults to `false`.
   - `allowEmpty:boolean`  
-    Used with the `"color"` field type. Determines if the field may be left empty. Defaults to `false`.
+    Used with the `"color"` field type. Determines whether the field may be left empty. Defaults to `false`.
 
 ## Rendering
 
@@ -164,6 +164,10 @@ For customizing node rendering, the same functions as in the [Rendering](#render
   `nodeDepth(room, entity, viewport):integer`
 - `nodeColor:{r, g, b} or {r, g, b, a}`  
   `nodeColor(room, entity):{r, g, b} or {r, g, b, a}`
+- `nodeBorderColor:{r, g, b} or {r, g, b, a}`  
+  `nodeBorderColor(room, entity):{r, g, b} or {r, g, b, a}`
+- `nodeFillColor:{r, g, b} or {r, g, b, a}`  
+  `nodeFillColor(room, entity):{r, g, b} or {r, g, b, a}`
 
 
 ## Selections
