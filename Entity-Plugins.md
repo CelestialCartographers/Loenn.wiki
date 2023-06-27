@@ -44,6 +44,10 @@ Placement information consists of up to three fields:
   - `data:table`  
   Key-value pairs of entity attributes. Each key specifies an attribute name and its value determines the default value that that attribute will have upon placement.
 
+- `associatedMods:table`  
+  `associatedMods(entity):table`  
+  A list of mod names as specified in the mods' `everest.yaml` that are associated with this entity. Used for displaying the mod name behind the entity name in the placement list, and when determining dependencies of a map that contains this entity. Defaults to a one-element list with the name of the mod containing this plugin.
+
 - `nodeLimits:{min, max}`  
   `nodeLimits(room, entity):{min, max}`  
   A pair of integers specifying the minimum and maximum number of nodes that this entity can have. Defaults to {0,0}. If the maximum value is `-1`, there is no upper limit.
