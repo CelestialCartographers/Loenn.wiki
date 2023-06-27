@@ -136,6 +136,8 @@ Placement information consists of up to three fields:
 - `color:{r, g, b} or {r, g, b, a}`  
   `color(room, entity):{r, g, b} or {r, g, b, a}`  
   Normalized color table. Determines the tint of the sprite or color of the rectangle. Defaults to `{1, 1, 1, 1}`.
+- `mode:string`  
+  Rectangle drawing mode. Only used when drawing a `rectangle`. May be `"fill"` or `"line"`.
 - `fillColor:{r, g, b} or {r, g, b, a}`  
   `fillColor(room, entity):{r, g, b} or {r, g, b, a}`  
   Normalized color table. Only used when drawing a `rectangle`. Determines the fill color of the rectangle. Defaults to `color`.
@@ -164,10 +166,11 @@ For customizing node rendering, the same functions as in the [Rendering](#render
   `nodeDepth(room, entity, viewport):integer`
 - `nodeColor:{r, g, b} or {r, g, b, a}`  
   `nodeColor(room, entity, node, nodeIndex):{r, g, b} or {r, g, b, a}`
-- `nodeBorderColor:{r, g, b} or {r, g, b, a}`  
-  `nodeBorderColor(room, entity, node, nodeIndex):{r, g, b} or {r, g, b, a}`
+- `nodeMode:string`
 - `nodeFillColor:{r, g, b} or {r, g, b, a}`  
   `nodeFillColor(room, entity, node, nodeIndex):{r, g, b} or {r, g, b, a}`
+- `nodeBorderColor:{r, g, b} or {r, g, b, a}`  
+  `nodeBorderColor(room, entity, node, nodeIndex):{r, g, b} or {r, g, b, a}`
 
 
 ## Selections
