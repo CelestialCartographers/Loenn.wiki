@@ -65,6 +65,9 @@ Placement information consists of up to three fields:
 - `ignoredFields:table`  
   `ignoredFields(trigger):table`  
   A list of trigger attributes that should not be displayed in the properties menu.
+- `ignoredFieldsMultiple:table`  
+  `ignoredFieldsMultiple(entity):table`  
+  A list of _additionmal_ trigger attributes that should not be displayed in the properties menu when multiple triggers are selected.
 - `fieldOrder:table`  
   `fieldOrder(trigger):table`  
   A list of trigger attributes specifying the order that these attributes will be displayed in in the properties menu. Any attribute not specified in this table will be added to the end of the menu in alphabetical order. Defaults to displaying `x`, `y`, `width` and `height` at the top.
