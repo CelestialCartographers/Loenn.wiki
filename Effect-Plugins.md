@@ -66,4 +66,4 @@ Most functions make use of the `style` object. It is a list of `effect`, `apply`
   - `allowXNAColors:boolean`  
     Used with the `"color"` field type. Determines whether the `"color"` field can accept XNA Color names rather than only numerical colors. Defaults to `false`.
   - `allowEmpty:boolean`  
-    Used with the `"color"` field type. Determines if the `"color"` may be left empty. Defaults to `false`.
+    Used with the `"color"` field type. Determines whether the field may be left empty. Defaults to `false`.
