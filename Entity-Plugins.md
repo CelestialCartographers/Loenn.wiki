@@ -62,7 +62,7 @@ Placement information consists of up to three fields:
   - `"circle"` Used with a single-noded entity. Node spans a circle around the main entity.
   - `false` Nodes are not visually connected to the main entity.
 - `nodeLineRenderOffset:{integer, integer}`  
-  `nodeLineRenderOffset(entity, node, nodeIndex):{integer, integer}`
+  `nodeLineRenderOffset(entity, node, nodeIndex):{integer, integer}`  
   The position at which the line connects with the node. Only used when `nodeLineRenderType` is not `false`. Defaults to the centre of the node.
 - `canResize:{boolean, boolean}`  
   `canResize(room, entity):{boolean, boolean}`  
