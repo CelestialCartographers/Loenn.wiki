@@ -105,7 +105,7 @@ Placement information consists of up to three fields:
   - `allowXNAColors:boolean`  
     Used with the `"color"` field type. Determines whether the `"color"` field can accept XNA Color names rather than only numerical colors. Defaults to `false`.
   - `allowEmpty:boolean`  
-    Used with the `"color"` field type. Determines if the `"color"` may be left empty. Defaults to `false`.
+    Used with the `"color"` field type. Determines if the field may be left empty. Defaults to `false`.
 
 ## Rendering
 
