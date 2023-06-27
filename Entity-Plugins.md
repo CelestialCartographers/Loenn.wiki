@@ -63,7 +63,7 @@ Placement information consists of up to three fields:
   - `false` Nodes are not visually connected to the main entity.
 - `nodeLineRenderOffset:{integer, integer}`
   `nodeLineRenderOffset(entity, node, nodeIndex):{integer, integer}`
-  The position at which the line connects with the node. Only used when using a `nodeLineRenderType` other than `false`. Defaults to the centre of the node.
+  The position at which the line connects with the node. Only used when `nodeLineRenderType` is not `false`. Defaults to the centre of the node.
 - `canResize:{boolean, boolean}`  
   `canResize(room, entity):{boolean, boolean}`  
   A pair of booleans determining whether the entity can be resized along its horizontal and vertical axis, respectively. Defaults to `true` on the first value if the entity's placement has width and on the second value if the entity's placement has height, `false` otherwise.
