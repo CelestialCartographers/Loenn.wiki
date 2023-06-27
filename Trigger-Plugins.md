@@ -92,4 +92,6 @@ Placement information consists of up to three fields:
   Used with any textfield-type field if `options` is defined. Turns the dropdown into an editable dropdown if `true`, allowing manual entry of values that are not part of `options`. Defaults to `false`.
   - `allowXNAColors:boolean`  
     Used with the `"color"` field type. Determines whether the `"color"` field can accept XNA Color names rather than only numerical colors. Defaults to `false`.
+  - `allowEmpty:boolean`  
+    Used with the `"color"` field type. Determines if the `"color"` may be left empty. Defaults to `false`.
 
