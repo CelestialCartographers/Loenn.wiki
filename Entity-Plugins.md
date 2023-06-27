@@ -163,11 +163,11 @@ For customizing node rendering, the same functions as in the [Rendering](#render
 - `nodeDepth:integer`  
   `nodeDepth(room, entity, viewport):integer`
 - `nodeColor:{r, g, b} or {r, g, b, a}`  
-  `nodeColor(room, entity):{r, g, b} or {r, g, b, a}`
+  `nodeColor(room, entity, node, nodeIndex):{r, g, b} or {r, g, b, a}`
 - `nodeBorderColor:{r, g, b} or {r, g, b, a}`  
-  `nodeBorderColor(room, entity):{r, g, b} or {r, g, b, a}`
+  `nodeBorderColor(room, entity, node, nodeIndex):{r, g, b} or {r, g, b, a}`
 - `nodeFillColor:{r, g, b} or {r, g, b, a}`  
-  `nodeFillColor(room, entity):{r, g, b} or {r, g, b, a}`
+  `nodeFillColor(room, entity, node, nodeIndex):{r, g, b} or {r, g, b, a}`
 
 
 ## Selections
