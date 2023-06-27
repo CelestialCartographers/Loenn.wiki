@@ -61,6 +61,9 @@ Placement information consists of up to three fields:
   - `"fan"` Each node is visually connected directly to the main entity.
   - `"circle"` Used with a single-noded entity. Node spans a circle around the main entity.
   - `false` Nodes are not visually connected to the main entity.
+- `nodeLineRenderOffset:{integer, integer}`
+  `nodeLineRenderOffset(entity, node, nodeIndex):{integer, integer}`
+  The position at which the line connects with the node. Only used when using a `nodeLineRenderType` other than `false`. Defaults to the centre of the node.
 - `canResize:{boolean, boolean}`  
   `canResize(room, entity):{boolean, boolean}`  
   A pair of booleans determining whether the entity can be resized along its horizontal and vertical axis, respectively. Defaults to `true` on the first value if the entity's placement has width and on the second value if the entity's placement has height, `false` otherwise.
@@ -137,7 +140,7 @@ Placement information consists of up to three fields:
   `color(room, entity):{r, g, b} or {r, g, b, a}`  
   Normalized color table. Determines the tint of the sprite or color of the rectangle. Defaults to `{1, 1, 1, 1}`.
 - `mode:string`  
-  Rectangle drawing mode. Only used when drawing a `rectangle`. May be `"fill"` or `"line"`.
+  Rectangle drawing mode. Only used when drawing a `rectangle` and only when not using both `fillColor` and `borderColor`. May be `"fill"` or `"line"`.
 - `fillColor:{r, g, b} or {r, g, b, a}`  
   `fillColor(room, entity):{r, g, b} or {r, g, b, a}`  
   Normalized color table. Only used when drawing a `rectangle`. Determines the fill color of the rectangle. Defaults to `color`.
