@@ -41,7 +41,7 @@ Placement information consists of up to three fields:
   The name of the placement. Used to look up human-readable text in the [language file](Language-File-Format).
   - `placementType:string`  
   May be `point`, `line`, or `rectangle`. Determines behaviour during placement. Will usually be guessed from other data.
-  - `data::table`  
+  - `data:table`  
   Key-value pairs of entity attributes. Each key specifies an attribute name and its value determines the default value that that attribute will have upon placement.
 
 - `nodeLimits:{min, max}`  
