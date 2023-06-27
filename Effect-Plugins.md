@@ -20,7 +20,7 @@ Some functions specified below make use of the `effect` object. It contains a fe
 - `_type:string`  
   The type of the object. This is always `"effect"` for custom effects.
 
-Most functions make use of the `style` object. It is a list of `effect`, `apply`, and `parallax` objects specifying the current list of effects, applies, and parallaxes in the map. An `apply` is a struct with the `_type` field set to `"apply"`, and a `parallax` is a struct with the `_type` set to `"parallax"`.
+Most functions make use of the `style` object. It is a list of `effect`, `apply`, and `parallax` objects specifying the current list of effects, applies, and parallaxes in the map. An `apply` is a struct with the `_type` field set to `"apply"`, and a `parallax` is a struct with the `_type` set to `"parallax"`. All custom effects will be of type `effect`.
 
 ## General
 
