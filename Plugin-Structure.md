@@ -13,6 +13,7 @@ return myobject
 Lönn expects to find specific data in such a table, depending on the type of plugin that it is. All Lönn plugins must be placed in the `Loenn` subdirectory of your mod. Inside, the subdirectory determines the type of plugin. Valid subdirectories are:
 - `entities`
 - `triggers`
+- `effects`
 - `lang`
 - `libraries`
 - `tools`
