@@ -28,10 +28,10 @@ Most functions make use of the `style` object. It is a list of `effect`, `apply`
   The internal name of the effect as defined in the mod
 - `canForeground:boolean`  
   `canForeground(style):boolean`  
-  Allows the effect to be in the foreground if `true`.
+  Allows the effect to be in the foreground if `true`. Defaults to `true`.
 - `canBackground:boolean`  
   `canBackground(style):boolean`  
-  Allows the effect to be in the background if `true`.
+  Allows the effect to be in the background if `true`. Defaults to `true`.
 
 ## Attribute Fields
 
