@@ -41,6 +41,10 @@ Placement information consists of up to three fields:
   - `data:table`  
   Key-value pairs of trigger attributes. Each key specifies an attribute name and its value determines the default value that that attribute will have upon placement.
 
+- `associatedMods:table`  
+  `associatedMods(trigger):table`  
+  A list of mod names as specified in the mods' `everest.yaml` that are associated with this trigger. Used for displaying the mod name behind the trigger name in the placement list, and when determining dependencies of a map that contains this trigger. Defaults to a one-element list with the name of the mod containing this plugin.
+
 - `nodeLimits:{min, max}`  
   `nodeLimits(room, trigger):{min, max}`  
   A pair of integers specifying the minimum and maximum number of nodes that this trigger can have. Defaults to {0,0}. If the maximum value is `-1`, there is no upper limit.
@@ -66,7 +70,7 @@ Placement information consists of up to three fields:
   `ignoredFields(trigger):table`  
   A list of trigger attributes that should not be displayed in the properties menu.
 - `ignoredFieldsMultiple:table`  
-  `ignoredFieldsMultiple(entity):table`  
+  `ignoredFieldsMultiple(trigger):table`  
   A list of _additional_ trigger attributes that should not be displayed in the properties menu when multiple triggers are selected.
 - `fieldOrder:table`  
   `fieldOrder(trigger):table`  
