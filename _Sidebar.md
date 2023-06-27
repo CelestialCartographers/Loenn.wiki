@@ -6,6 +6,7 @@
 [**Plugin Structure**](Plugin-Structure)  
 [**Entity Plugins**](Entity-Plugins)  
 [**Trigger Plugins**](Trigger-Plugins)  
+[**Effect Plugins**](Effect-Plugins)  
 
 [**Language File Format**](Language-File-Format)  
 [**Utility Functions**](Utility-Functions)  
