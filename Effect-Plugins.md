@@ -39,7 +39,7 @@ Most functions make use of the `style` object. It is simply a table of objects s
   `defaultData(style):table`  
   Key-value pairs of effect attributes. Each key specifies an attribute name and its value determines the default value that that attribute will have upon adding the effect. 
 - `ignoredFields:table`  
-  `ignoredFields(trigger):table`  
+  `ignoredFields(style):table`  
   A list of effect attributes that should not be displayed in the styleground menu.
 - `fieldOrder:table`  
   `fieldOrder(style):table`  
