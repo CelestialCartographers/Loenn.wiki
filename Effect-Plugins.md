@@ -32,6 +32,9 @@ Most functions make use of the `style` object. It is a list of `effect`, `apply`
 - `canBackground:boolean`  
   `canBackground(style):boolean`  
   Allows the effect to be in the background if `true`. Defaults to `true`.
+- `associatedMods:table`  
+  `associatedMods(effect):table`  
+  A list of mod names as specified in the mods' `everest.yaml` that are associated with this effect. Used for displaying the mod name behind the entity name in the effect list, and when determining dependencies of a map that contains this effect. Defaults to a one-element list with the name of the mod containing this plugin.
 
 ## Attribute Fields
 
