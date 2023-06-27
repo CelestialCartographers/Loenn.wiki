@@ -7,7 +7,6 @@ Almost all functions are optional and should only be used to overwrite default b
 ## Table of contents
 
 - [The `effect` and `style` struct](#the-effect-and-style-structs)
-- [The `style` struct](#the-style-struct)
 - [General](#general)
 - [Attribute Fields](#attribute-fields)
 
