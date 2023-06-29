@@ -103,6 +103,8 @@ function tool.getMaterial()
 end
 ```
 
+> _Technical Aside: The material list is actually a _magic list_, which doesn't display all its contents at all times but instead only those that are visible. This means it uses less memory and is generally more performant. This fact probably won't affect your tool's functionality._
+
 #### Attaching Data to Materials
 
 _This section is a work in progress!_
