@@ -22,6 +22,8 @@ The name of the tool is used to get its language keys (in this case `tools.name.
 The group is used internally as the primary sort key; hence all tools with `brush` as their group are next to each other.
 Lönn's built in tools use the `brush` and `placement` group names.
 
+It is recommended that custom tools sort after built-in ones for usability reasons, with the exception of custom brush-like tools which should sort after the built-in brushes and before the placement tools.
+
 ## Layers, Modes, and Materials
 
 You do not actually have to implement any of these, but it is a good idea to at least implement materials, so that Lönn has something to fill the list with, and you aren't left with the previously selected tool's list.
