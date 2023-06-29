@@ -103,6 +103,10 @@ function tool.getMaterial()
 end
 ```
 
+#### Attaching Data to Materials
+
+_This section is a work in progress!_
+
 <!-- TODO: explain that material values can be tables -->
 
 ## Making your tool do something
@@ -120,6 +124,10 @@ function tool.mouseclicked(x, y, button, istouch, pressed)
     -- you can do anything here
 end
 ```
+
+### Click and Drag
+
+_This section is a work in progress!_
 
 <!-- TODO: For a more concrete example, here's an example of a click-and-drag action: -->
 
