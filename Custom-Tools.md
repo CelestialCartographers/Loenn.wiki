@@ -1,5 +1,5 @@
 Tools are the items in the first section of the menu on the right-hand side of the interface; they are the primary way to interact with stuff in a map.
-It is possible to add custom tools, and they can do a wide variety of things — in effect, they act as [input devices](https://github.com/CelestialCartographers/Loenn/wiki/Custom-Input-Devices) that are only active when selected in the menu.
+It is possible to add custom tools, and they can do a wide variety of things — in effect, they act as [input devices](Custom-Input-Devices) that are only active when selected in the menu.
 
 The fundamental structure of a tool is as follows:
 
