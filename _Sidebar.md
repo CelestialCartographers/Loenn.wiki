@@ -14,6 +14,7 @@
 ## Advanced
 [**Custom Libraries**](Custom-Libraries)  
 [**Custom Tools**](Custom-Tools)  
+[**Custom Input Devices**](Custom-Input-Devices)  
 [**Custom Windows**](Custom-Windows)  
 [**Custom Forms**](Custom-Forms)  
 [**Custom Scenes**](Custom-Scenes)  
