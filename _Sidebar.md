@@ -9,14 +9,14 @@
 [**Effect Plugins**](Effect-Plugins)  
 
 [**Language File Format**](Language-File-Format)  
-[**Utility Functions**](Utility-Functions)  
+_[**Utility Functions**](Utility-Functions)_  
 
 ## Advanced
 [**Custom Libraries**](Custom-Libraries)  
 [**Custom Tools**](Custom-Tools)  
-[**Custom Input Devices**](Custom-Input-Devices)  
-[**Custom Windows**](Custom-Windows)  
-[**Custom Forms**](Custom-Forms)  
-[**Custom Scenes**](Custom-Scenes)  
-[**Custom Themes**](Custom-Themes)  
-[**Snapshots**](Snapshots)
+_[**Custom Input Devices**](Custom-Input-Devices)_  
+_[**Custom Windows**](Custom-Windows)_  
+_[**Custom Forms**](Custom-Forms)_  
+_[**Custom Scenes**](Custom-Scenes)_  
+_[**Custom Themes**](Custom-Themes)_  
+_[**Snapshots**](Snapshots)_  
