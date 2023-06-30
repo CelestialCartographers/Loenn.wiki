@@ -1,0 +1,1 @@
+This is where the documentation for snapshots should go, once anyone feels like writing it. For now, you're on your own. If you are planning on using these, you probably know what you are doing anyway. Refer to the source code for examples.
