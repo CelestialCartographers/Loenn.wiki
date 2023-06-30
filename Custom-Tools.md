@@ -131,9 +131,133 @@ end
 
 ### Click and Drag
 
-_This section is a work in progress!_
+For a more concrete example, here's an example of a click-and-drag action:
 
-<!-- TODO: For a more concrete example, here's an example of a click-and-drag action: -->
+<details>
+<summary>Full Example</summary>
+
+```lua
+local configs = require("configs")
+local state = require("loaded_state")
+local viewportHandler = require("viewport_handler")
+local toolUtils = require("tool_utils")
+local colors = require("consts.colors")
+local drawing = require("utils.drawing")
+
+local tool = {}
+
+tool._type = "tool"
+tool.name = "click_and_drag_example"
+tool.group = "example"
+
+local startX, startY
+local dragX, dragY
+
+---
+
+local function clicked(px, py)
+    local room = state.getSelectedRoom()
+
+    if room then
+        -- do something as a result of a click
+        print("clicked", px .. ", " .. py)
+    end
+end
+
+local function handleDragFinished(start_px, start_py, end_px, end_py)
+    local room = state.getSelectedRoom()
+
+    if room and startX and startY and dragX and dragY then
+        local dx = end_px - start_px
+        local dy = end_py - start_py
+
+        -- do something as a result of a drag finishing
+        --
+        -- notice that if you don't check to make sure dx and dy aren't zero, sometimes a single click action can be
+        -- counted as both a click and a drag.
+        -- for this reason, if your tool does different things when clicking vs. dragging, you need to check that
+        -- either dx or dy is nonzero!
+        print("dragged", start_px .. ", " .. start_py, end_px .. ", " .. end_py)
+    end
+end
+
+---
+
+function tool.mouseclicked(x, y, button, istouch, pressed)
+    local actionButton = configs.editor.toolActionButton
+    local room = state.getSelectedRoom()
+
+    if button == actionButton and room then
+        local px, py = viewportHandler.getRoomCoordinates(room, x, y)
+
+        clicked(px, py)
+    end
+end
+
+function tool.mousepressed(x, y, button, istouch, pressed)
+    local actionButton = configs.editor.toolActionButton
+    local room = state.getSelectedRoom()
+
+    if button == actionButton and room then
+        local px, py = viewportHandler.getRoomCoordinates(room, x, y)
+
+        startX, startY = px, py
+        dragX, dragY = px, py
+    end
+end
+
+function tool.mousemoved(x, y, dx, dy, istouch)
+    local actionButton = configs.editor.toolActionButton
+    local room = state.getSelectedRoom()
+
+    if love.mouse.isDown(actionButton) and room then
+        local px, py = viewportHandler.getRoomCoordinates(room, x, y)
+
+        dragX, dragY = px, py
+    end
+end
+
+function tool.mousereleased(x, y, button)
+    local actionButton = configs.editor.toolActionButton
+
+    if button == actionButton then
+        handleDragFinished(startX, startY, dragX, dragY)
+
+        startX, startY = nil, nil
+        dragX, dragY = nil, nil
+    end
+end
+
+---
+
+function tool.draw()
+    local room = state.getSelectedRoom()
+
+    if room then
+        if startX and startY and dragX and dragY then
+            -- draw a line from the start to the end position
+            viewportHandler.drawRelativeTo(room.x, room.y, function()
+                drawing.callKeepOriginalColor(function()
+                    love.graphics.setColor(colors.brushColor)
+                    love.graphics.line(startX, startY, dragX, dragY)
+                end)
+            end)
+        else
+            -- in an actual tool you'd want to draw something when no drag is happening
+        end
+    end
+end
+
+---
+
+return tool
+```
+
+</details>
+
+This makes use of local variables to store the position at which the user started dragging, and also the position they are currently at.
+These are all `nil` when a drag is not happening.
+In an actual tool you wouldn't use `print` statements; instead replace them with the tool-specific action logic.
 
 ### Graphics
 
