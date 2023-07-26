@@ -35,5 +35,5 @@ return exampleField
 Note that the options parameter is a table containing everything in the fieldInformation but the fieldType, which allows you to parameterize the behavior of your form
 
 ## Custom UI behavior
-This section of documentation is not finished yet. Doing this is significantly more complicated and may require custom UI behavior
+This section of documentation is not finished yet. Doing this is significantly more complicated and may require [Custom UI Elements](https://github.com/CelestialCartographers/Loenn/wiki/Custom-UI-elements)
 
