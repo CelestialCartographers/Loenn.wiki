@@ -8,7 +8,7 @@ local stringField = require("ui.forms.fields.string")
 
 local exampleField = {}
 
-exampleField.fieldType = "modName.fieldName"
+exampleField.fieldType = "modName.fieldName" --change this to use yourMod Name and fieldname. Should be unique
 
 function exampleField.getElement(name, value, options)
     -- Add extra options and pass it onto string field
