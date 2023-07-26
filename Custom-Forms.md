@@ -1,4 +1,3 @@
-# Custom Form Fields
 Loenn Supports the creation of custom form fields(which is what the fieldType controls in the fieldInformation) by placing them in the `ui/forms/fields` folder. Form fields allow you to control what kinds of inputs your forms can accept. You can use custom form fields to achieve two effects: (1) specific validation and (2) integrating UI into forms
 
 ## Specific Validation
