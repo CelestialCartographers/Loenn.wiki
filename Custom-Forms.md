@@ -1,5 +1,5 @@
 # Custom Form Fields
-Loenn Supports the creation of custom form fields(which is what the fieldType controls in the fieldInformation) by placing them in the `ui/forms/fields` folder. Form fields allow you to control what kinds of inputs your forms can accept. You can use custom form fields to achieve two effects: (1) specific validation and (2) custom ui behaviour
+Loenn Supports the creation of custom form fields(which is what the fieldType controls in the fieldInformation) by placing them in the `ui/forms/fields` folder. Form fields allow you to control what kinds of inputs your forms can accept. You can use custom form fields to achieve two effects: (1) specific validation and (2) integrating UI into forms
 
 ## Specific Validation
 If you want to have reusable validation for a specific thing, you can use the following pattern:
@@ -34,6 +34,5 @@ return exampleField
 ```
 Note that the options parameter is a table containing everything in the fieldInformation but the fieldType, which allows you to parameterize the behavior of your form
 
-## Custom UI behavior
-This section of documentation is not finished yet. Doing this is significantly more complicated and may require [Custom UI Elements](https://github.com/CelestialCartographers/Loenn/wiki/Custom-UI-elements)
-
+## Integrating UI and advanced forms
+This is where the documentation for writing advanced forms should go, once anyone feels like writing it. Doing this is significantly more complicated and may require [Custom UI Elements](https://github.com/CelestialCartographers/Loenn/wiki/Custom-UI-elements). For now, you're on your own. If you are planning on doing this, you probably know what you are doing anyway. Refer to the source code for examples.
