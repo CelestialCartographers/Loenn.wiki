@@ -16,15 +16,15 @@ function exampleField.getElement(name, value, options)
 
     --optional. Turns a string into the kind of value you want
     options.valueTransformer = function(s)
-        ...
+        --[your code here]
     end
     --optional. Should reverse options.valueTransformer
     options.displayTransformer = function(v)
-        ...
+        --[your code here]
     end
     --Takes the output of value transformer(or the provided value if used with the options parameter in fieldInformation) and returns a truthy value iff the value is valid
-    options.validator = function
-        ...
+    options.validator = function(v)
+        --[your code here]
     end
 
     return stringField.getElement(name, value, options)
@@ -32,6 +32,8 @@ end
 
 return exampleField
 ```
-Note that the options field contains everything in the fieldInformation but the fieldType, which allows the behaviours to differ depending on the options provided
+Note that the options parameter is a table containing everything in the fieldInformation but the fieldType, which allows you to parameterize the behavior of your form
 
-This pattern
+## Custom UI behavior
+This section of documentation is not finished yet. Doing this is significantly more complicated and may require custom UI behavior
+
