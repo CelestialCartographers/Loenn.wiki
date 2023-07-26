@@ -6,8 +6,9 @@ If you want to have reusable validation for a specific thing, you can use the fo
 ```lua
 local stringField = require("ui.forms.fields.string")
 
-local exampleField = {} --usually this variable would be named for what kind of field it is. For example, string uses stringField
-
+local exampleField = {} --usually this variable would be named for what kind of field it is.
+--For example, string uses stringField and boolean uses booleanField
+ 
 exampleField.fieldType = "modName.fieldName" --change this to use yourMod Name and fieldname. Should be unique
 
 function exampleField.getElement(name, value, options)
