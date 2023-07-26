@@ -21,7 +21,8 @@ function exampleField.getElement(name, value, options)
     options.displayTransformer = function(v)
         --[your code here]
     end
-    --Takes the output of value transformer(or the provided value if used with the options parameter in fieldInformation) and returns a truthy value iff the value is valid
+    --Takes the output of value transformer and returns a truthy value iff the value is valid
+    --If used with the options parameter in fieldInformation, v is the provided value instead
     options.validator = function(v)
         --[your code here]
     end
