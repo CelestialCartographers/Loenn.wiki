@@ -62,6 +62,9 @@ Placement information consists of up to three fields:
   - `"fan"` Each node is visually connected directly to the main trigger.
   - `"circle"` Used with a single-noded trigger. Node spans a circle around the main trigger.
   - `false` Nodes are not visually connected to the main trigger.
+- `triggerText:string`  
+  `triggerText(room, trigger):string`  
+  Custom text to be displayed by the trigger. Replaces the default trigger name display.
 
 
 ## Attribute Fields
