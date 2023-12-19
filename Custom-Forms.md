@@ -18,7 +18,7 @@ function exampleField.getElement(name, value, options)
     options.valueTransformer = function(s)
         --[your code here]
     end
-    --optional. Should reverse options.valueTransformer
+    --optional. This is applied to the internal value to determine what to display(the output should be a string)
     options.displayTransformer = function(v)
         --[your code here]
     end
@@ -72,4 +72,4 @@ end
 return fileName
 ```
 ## Integrating UI and advanced forms
-This is where the documentation for writing advanced forms should go, once anyone feels like writing it. Doing this is significantly more complicated and may require [Custom UI Elements](https://github.com/CelestialCartographers/Loenn/wiki/Custom-UI-elements). For now, you're on your own. If you are planning on doing this, you probably know what you are doing anyway. Refer to the source code for examples.
+T
