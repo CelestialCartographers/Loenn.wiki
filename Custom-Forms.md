@@ -60,7 +60,7 @@ function fileName.getElement(name, value, options)
         for i,s in ipairs(reserved) do
             if s==string.upper(v) then return false end
         end
-        --check to make sure the filename only uses safe characters
+        --check to make sure the filename only uses safe characters(and doesn't start with -)
         local i,j,_= string.find(v,whitelist)
         return i==1 and j==#v and string.sub(v,1,1)~="-"
     end
