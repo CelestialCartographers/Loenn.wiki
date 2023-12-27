@@ -62,7 +62,6 @@ function fileName.getElement(name, value, options)
         end
         --check to make sure the filename only uses safe characters
         local i,j,_= string.find(v,whitelist)
-        --also, starting a filename with a - is illegal
         return i==1 and j==#v and string.sub(v,1,1)~="-"
     end
 
