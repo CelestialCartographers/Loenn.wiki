@@ -49,7 +49,7 @@ Placement information consists of up to three fields:
   A list of mod names as specified in the mods' `everest.yaml` that are associated with this entity. Used for displaying the mod name behind the entity name in the placement list, and when determining dependencies of a map that contains this entity. Defaults to a one-element list with the name of the mod containing this plugin.
 
 - `nodeLimits:{min, max}`  
-  `nodeLimits(room, entity):{min, max}`  
+  `nodeLimits(room, entity):min, max`  
   A pair of integers specifying the minimum and maximum number of nodes that this entity can have. Defaults to {0,0}. If the maximum value is `-1`, there is no upper limit.
 
 - `nodeVisibility:string`  
@@ -66,16 +66,16 @@ Placement information consists of up to three fields:
   - `"circle"` Used with a single-noded entity. Node spans a circle around the main entity.
   - `false` Nodes are not visually connected to the main entity.
 - `nodeLineRenderOffset:{integer, integer}`  
-  `nodeLineRenderOffset(entity, node, nodeIndex):{integer, integer}`  
+  `nodeLineRenderOffset(entity, node, nodeIndex):integer, integer`  
   The position at which the line connects with the node. Only used when `nodeLineRenderType` is not `false`. Defaults to the centre of the node.
 - `canResize:{boolean, boolean}`  
-  `canResize(room, entity):{boolean, boolean}`  
+  `canResize(room, entity):boolean, boolean`  
   A pair of booleans determining whether the entity can be resized along its horizontal and vertical axis, respectively. Defaults to `true` on the first value if the entity's placement has width and on the second value if the entity's placement has height, `false` otherwise.
 - `minimumSize:{integer, integer}`  
-  `minimumSize(room, entity):{integer, integer}`  
+  `minimumSize(room, entity):integer, integer`  
   A pair of integers determining the minimum width and height in pixels that an entity may have. Defaults to `{8, 8}`.
 - `maximumSize:{integer, integer}`  
-  `maximumSize(room, entity):{integer, integer}`  
+  `maximumSize(room, entity):integer, integer`  
   A pair of integers determining the maximum width and height in pixels that an entity may have. Defaults to infinity (`{math.huge, math.huge}`).
 
 
