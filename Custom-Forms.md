@@ -89,4 +89,5 @@ A function which returns true if the current value is valid for this field
 Returns a new instance of this formfield. The return value should have its metatable set to `fieldVar._MT`. The returned field has, at minimum, the following fields:
   - `width`: the width of the field. 4 units of width is 1 line when displayed
   - `elements`: a list of the UI elements associated with this form field
+
 Additionally, the UI elements are usually attached individually as fields in the returned object
