@@ -74,7 +74,7 @@ For creating custom UI elements, see _[**Custom UI Elements**](Custom-UI-Element
 
 Form fields should provide the following fields:
 - `fieldType`
-The fieldType, as used in the `fieldInformation` section. For mods this is usually formatted as modIdentifier.fieldName
+The fieldType, as used in the `fieldInformation` section. For mods this is usually formatted as `modIdentifier.fieldName`
 - `_MT.__index`
 The metatable for the field. Metatables are how lua does "classes", which is required here to allow individual instances of your field to have differing behaviors and data. This usually contains at least the following fields, but can have more
   - `setValue(self,value)`
