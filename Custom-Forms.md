@@ -7,7 +7,6 @@ If you want to have reusable validation for a textbox input, you can use the fol
 local stringField = require("ui.forms.fields.string")
 
 local exampleField = {} --usually this variable would be named for what kind of field it is.
---For example, string uses stringField and boolean uses booleanField
  
 exampleField.fieldType = "modName.fieldName" --change this to use your mod Name and field name. Should be unique
 
@@ -71,4 +70,23 @@ end
 return fileName
 ```
 ## Integrating UI and advanced forms
-This is where the documentation for advanced forms should go, once anyone feels like writing it. For now, you're on your own. If you are planning on using these, you probably know what you are doing anyway. Refer to the source code for examples.
+For creating custom UI elements, see _[**Custom UI Elements**](Custom-UI-Elements)_. This section will cover advanced form setup and forms work under the hood. If you want to see the source code for the forms that ship with lönn by default, you can view the source code files on the `ui-olympUI` branch [here](https://github.com/CelestialCartographers/Loenn/tree/ui-olympUI/src/ui/forms/fields).
+
+Form fields should provide the following fields:
+- `fieldType`
+The fieldType, as used in the `fieldInformation` section. For mods this is usually formatted as modIdentifier.fieldName
+- `_MT.__index`
+The metatable for the field. Metatables are how lua does "classes", which is required here to allow individual instances of your field to have differing behaviors and data. This usually contains at least the following fields, but can have more
+  - `setValue(self,value)`
+A function which sets the value for this field. Many fields use `self.currentValue` to store the current value. This function can be used to update the text in the relevant ui element(s)
+  - `getValue(self)`
+A function which returns the current value for this field
+  - `getCurrentText(self)`
+A function which gets the current text for the ui element.
+  - `fieldValid(self)`
+A function which returns true if the current value is valid for this field
+- `getElement(name, value, options)`
+Returns a new instance of this formfield. The return value should have its metatable set to `fieldVar._MT`. The returned field has, at minimum, the following fields:
+  - `width`: the width of the field. 4 units of width is 1 line when displayed
+  - `elements`: a list of the UI elements associated with this form field
+Additionally, the UI elements are usually attached individually as fields in the returned object
