@@ -88,6 +88,77 @@ A function which returns true if the current value is valid for this field
 - `getElement(name, value, options)`
 Returns a new instance of this formfield. The return value should have its metatable set to `fieldVar._MT`. The returned field has, at minimum, the following fields:
   - `width`: the width of the field. 4 units of width is 1 line when displayed
+  - `name`: the name used for this instance of the field. Usually just the `name` parameter of the function
   - `elements`: a list of the UI elements associated with this form field
 
-Additionally, the UI elements are usually attached individually as fields in the returned object
+Additionally, the UI elements are usually attached individually as fields in the returned object. Usually, the `getElement` method is the most complicated component. For example, here is the `getElement` method for the boolean field
+```lua
+--snip--
+local uiElements = require("ui.elements")
+
+local booleanField={}
+--snip--
+function booleanField.getElement(name, value, options)
+    local formField = {}
+
+    local minWidth = options.minWidth or options.width or 160
+    local maxWidth = options.maxWidth or options.width or 160
+
+    local checkbox = uiElements.checkbox(options.displayName or name, value, fieldChanged(formField))
+    local element = checkbox
+
+    if options.tooltipText then
+        checkbox.interactive = 1
+        checkbox.tooltipText = options.tooltipText
+    end
+
+    checkbox.centerVertically = true
+
+    formField.checkbox = checkbox
+    formField.name = name
+    formField.initialValue = value
+    formField.currentValue = value
+    formField.sortingPriority = 10
+    formField.width = 1
+    formField.elements = {
+        checkbox
+    }
+
+    return setmetatable(formField, booleanField._MT)
+end
+return booleanField
+```
+This field uses 1 UI element, a checkbox. Many fields will also use a label element, which is usually listed first in the `elements` value. There are a wide variety of UI elements which you can see in the [OlympUI repository](https://github.com/EverestAPI/OlympUI). There are a lot of elements available for use, including:
+- `button`: a button you can click. When clicked it calls a provided callback
+- `checkbox`: a checkbox.
+- `dropdown`: a dropdown list as used by `string` based fields when provided an `options` table
+- `field`: an editable text field. Used by most form fields(either directly or indirectly).
+- `label`: a text label. Most forms use one of these to display text before the editable portion of the field
+You can create each as follows:
+- `uiElements.button(text, callback)`
+Creates a new button with `text` displayed on it. `callback` is called when the button is clicked. If this returns a value, nothing is done with it
+- `uiElements.checkbox(display, value, callback)`
+Creates a new checkbox with the text `display` next to it. The `value` parameter controls the initial state. `callback` is called when the button is clicked
+- `uiElements.dropdown(optionStrings,callback)`
+Creates a new dropdown with the options specified by `optionStrings`. `callback` is called when an item is selected
+- `uiElements.field(value, callback)`
+Creates a new editable text field with the initial value of `value`. `callback` is called when the field is edited
+- `uiElements.label(text)`
+Creates a new label with the text specified
+
+Additionally, many of these returned elements can be modified with the `:with(config)` method, which takes configuration options. This can be used to set the minimum and maximum width of elements. For example,
+```lua
+local field = uiElements.field("",fieldChanged(formField)):with({
+        minWidth = minWidth,
+        maxWidth = maxWidth
+    })
+```
+Creates a new editable text field with an empty default value, a callback provided by a higher order function, and a minimum and maximum width set elsewhere
+
+Similarly, some UI elements can be further modified with the `:setEnabled(enabled)` method, which can be used to disable a UI element(ie make a text field not editable), and the `:setPlaceholder(text)` method can be used to set the default text of a editable text field.
+
+You can also use the `:setText(text)` method to update the displayed text of an editable text field, and the `:repaint()` method to force a UI element to redraw itself. Equivalently, you can set the `label.text` field of a button element to update its text(and `label.tooltipText` to update the tooltip)
+
+You can modify the style of elements by accessing its `style` field, which can be used to make fields red to show invalidity.
+
+Finally, labels can be given tooltips by setting their `tooltipText` field.
