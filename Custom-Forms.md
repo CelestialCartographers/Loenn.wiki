@@ -32,9 +32,9 @@ end
 
 return exampleField
 ```
-Note that the options parameter is a table containing everything in the fieldInformation but the fieldType, which allows you to parameterize the behavior of your form
+Note that the options parameter is a table containing everything in the fieldInformation but the fieldType, which allows you to parameterize the behavior of your form.
 
-For example, the following code from [Loenn Project Manager](https://gamebanana.com/tools/13751) is a field that validates that a string is a valid cross-platform filename.
+For an example of how to use this pattern, the following code from [Loenn Project Manager](https://gamebanana.com/tools/13751) is a field that validates that a string is a valid cross-platform filename.
 ```lua
 local stringField = require("ui.forms.fields.string")
 
