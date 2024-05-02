@@ -233,4 +233,4 @@ function positionField.getElement(name, value, options)
 ```
 Notice how we create some UI elements, add a context menu to one of them, and pass the others into a widget. In this case, the widget is a grid so these elements are displayed nicely in another window. But we can still keep references around to them for our convivence.
 
-For another example, you can see the [color](https://github.com/CelestialCartographers/Loenn/blob/ui-olympUI/src/ui/forms/fields/color.lua) field
+For another example, see the [color](https://github.com/CelestialCartographers/Loenn/blob/ui-olympUI/src/ui/forms/fields/color.lua) field
