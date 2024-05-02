@@ -165,7 +165,7 @@ You can modify the style of elements by accessing its `style` field, which can b
 
 Finally, labels can be given tooltips by setting their `tooltipText` field.
 
-For further understanding, you can look through [ui/forms/fields/string](https://github.com/CelestialCartographers/Loenn/blob/ui-olympUI/src/ui/forms/fields/string.lua).
+For an example, you can look through [ui/forms/fields/string](https://github.com/CelestialCartographers/Loenn/blob/ui-olympUI/src/ui/forms/fields/string.lua).
 ## Using Widgets
 Lönn provides many UI widgets that let you make custom UI without actually making custom UI! There are, of course, a few restrictions, but widgets are a very power feature. You can view which widgets are available as well as their source code [here](https://github.com/CelestialCartographers/Loenn/tree/ui-olympUI/src/ui/widgets). These can be used in your forms by using a context menu, which allows you to open widgets on click! To use this, add `local contextMenu=require("ui.context_menu")` to your file, as well as the require needed for whichever widget you want to use. Then, you can add a context menu to a UI element with `local elementContext=contextMenu.addContextMenu(element, widgetFactory,options)` with the parameters described bellow
 - `element`: the UI element to add a context window to
