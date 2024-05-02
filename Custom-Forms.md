@@ -128,7 +128,7 @@ function booleanField.getElement(name, value, options)
 end
 return booleanField
 ```
-This field uses 1 UI element, a checkbox. Many fields will also use a label element, which is usually listed first in the `elements` value. Additionally, notice this field relies on a higher order function `fieldChanged`, which returns a callback. This is a common pattern.
+This field uses 1 UI element, a checkbox. Many fields will also use a label element, which is usually listed first in the `elements` value. Additionally, notice this field relies on a higher order function `fieldChanged`, which returns a callback function that takes the element, new value, and (potentially) old value as parameters. This is a common pattern.
 
 There are a wide variety of UI elements available in Lönn which you can see in the [OlympUI repository](https://github.com/EverestAPI/OlympUI). There are a lot of elements available for use, including:
 - `button`: a button you can click. When clicked it calls a provided callback
@@ -137,14 +137,14 @@ There are a wide variety of UI elements available in Lönn which you can see in 
 - `field`: an editable text field. Used by most form fields(either directly or indirectly).
 - `label`: a text label. Most forms use one of these to display text before the editable portion of the field
 You can create each as follows:
-- `uiElements.button(text, callback)`
-Creates a new button with `text` displayed on it. `callback` is called when the button is clicked. If this returns a value, nothing is done with it
-- `uiElements.checkbox(display, value, callback)`
-Creates a new checkbox with the text `display` next to it. The `value` parameter controls the initial state. `callback` is called when the button is clicked
-- `uiElements.dropdown(optionStrings,callback)`
-Creates a new dropdown with the options specified by `optionStrings`. `callback` is called when an item is selected
-- `uiElements.field(value, callback)`
-Creates a new editable text field with the initial value of `value`. `callback` is called when the field is edited
+- `uiElements.button(text, callback: function(button))`
+Creates a new button with `text` displayed on it. `callback` is called when the button is clicked, with `button` element as a parameter. If this returns a value, nothing is done with it
+- `uiElements.checkbox(display, value, callback: function(element, new))`
+Creates a new checkbox with the text `display` next to it. The `value` parameter controls the initial state. `callback` is called when the box is checked or uncheck with the checkbox element and the new value as parameters
+- `uiElements.dropdown(optionStrings,callback: function(element, new))`
+Creates a new dropdown with the options specified by `optionStrings`. `callback` is called when an item is selected with the dropdown element and the new value as parameters
+- `uiElements.field(value, callback: function(element, new, old))`
+Creates a new editable text field with the initial value of `value`. `callback` is called when the field is edited with the field element, new value, and old value as parameters
 - `uiElements.label(text)`
 Creates a new label with the text specified
 
