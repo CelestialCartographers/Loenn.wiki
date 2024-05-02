@@ -76,14 +76,14 @@ Form fields should provide the following fields:
 - `fieldType`
 The fieldType, as used in the `fieldInformation` section. For mods this is usually formatted as `modIdentifier.fieldName`
 - `_MT.__index`
-The metatable for the field. Metatables are how lua does "classes", which is required here to allow individual instances of your field to have differing behaviors and data. This usually contains at least the following fields, but can have more
-  - `setValue(self,value)`
+The metatable for the field. Metatables are how lua does "classes", which is required here to allow individual instances of your field to have differing behaviors and data. This usually contains at least the following methods, but can have more. Note: these methods are proceeded by a `:` to show they are instance methods. This means you create them like `function field._MT.__index:fun()`. This syntax is equivalent to passing `self` as the first parameter
+  - `:setValue(value)`
 A function which sets the value for this field. Many fields use `self.currentValue` to store the current value. This function can be used to update the text in the relevant ui element(s)
-  - `getValue(self)`
+  - `:getValue()`
 A function which returns the current value for this field
-  - `getCurrentText(self)`
+  - `:getCurrentText()`
 A function which gets the current text for the ui element.
-  - `fieldValid(self)`
+  - `:fieldValid()`
 A function which returns true if the current value is valid for this field
 - `getElement(name, value, options)`
 Returns a new instance of this formfield. The return value should have its metatable set to `fieldVar._MT`. The returned field has, at minimum, the following fields:
@@ -128,7 +128,9 @@ function booleanField.getElement(name, value, options)
 end
 return booleanField
 ```
-This field uses 1 UI element, a checkbox. Many fields will also use a label element, which is usually listed first in the `elements` value. There are a wide variety of UI elements which you can see in the [OlympUI repository](https://github.com/EverestAPI/OlympUI). There are a lot of elements available for use, including:
+This field uses 1 UI element, a checkbox. Many fields will also use a label element, which is usually listed first in the `elements` value. Additionally, notice this field relies on a higher order function `fieldChanged`, which returns a callback. This is a common pattern
+
+There are a wide variety of UI elements available in Lönn which you can see in the [OlympUI repository](https://github.com/EverestAPI/OlympUI). There are a lot of elements available for use, including:
 - `button`: a button you can click. When clicked it calls a provided callback
 - `checkbox`: a checkbox.
 - `dropdown`: a dropdown list as used by `string` based fields when provided an `options` table
@@ -162,3 +164,73 @@ You can also use the `:setText(text)` method to update the displayed text of an 
 You can modify the style of elements by accessing its `style` field, which can be used to make fields red to show invalidity.
 
 Finally, labels can be given tooltips by setting their `tooltipText` field.
+
+For further understanding, you can look through [ui/forms/fields/string](https://github.com/CelestialCartographers/Loenn/blob/ui-olympUI/src/ui/forms/fields/string.lua).
+## Using Widgets
+Lönn provides many UI widgets that let you make custom UI without actually making custom UI! There are, of course, a few restrictions, but widgets are a very power feature. You can view which widgets are available as well as their source code [here](https://github.com/CelestialCartographers/Loenn/tree/ui-olympUI/src/ui/widgets). These can be used in your forms by using a context menu, which allows you to open widgets on click! To use this, add `local contextMenu=require("ui.context_menu")` to your file, as well as the require needed for whichever widget you want to use. Then, you can add a context menu to a UI element with `local elementContext=contextMenu.addContextMenu(element, widgetFactory,options)` with the parameters described bellow
+- `element`: the UI element to add a context window to
+- `widgetFactory()`: a function that returns a widget
+- `options`: a table of options for the context menu, including
+  - `shouldShowMenu(element, x, y, button)`: a function that determines when the menu should be shown. Mandatory to get the menu to show.
+  - `mode`: What mode to spawn the menu in. You probably want this to have the value `"focused"`
+
+Then, you replace `element` with `elementContext` in the list of elements attached to your form field instance in `getElement`. As an example, the following code is from the dev version of [Lönn Project Manager](https://github.com/gregovin/LoennProjectManager)
+
+```lua
+local contextMenu = require("ui.context_menu")
+local grid = require("ui.widgets.grid")
+--snip--
+function positionField.getElement(name, value, options)
+    local formField = {}
+    --snip--
+    --pUtils here is just a custom library, don't worry about it
+    local field = uiElements.field(pUtils.listToString(value,", "),overFieldChanged(formField)):with({
+        minWidth = minWidth,
+        maxWidth = maxWidth
+    })
+    local posX = uiElements.field(tostring(value[1]), fieldChanged(formField,1)):with({
+        minWidth = nMinWidth,
+        maxWidth = nMaxWidth
+    })
+    local posY = uiElements.field(tostring(value[2]), fieldChanged(formField,2)):with({
+        minWidth = nMinWidth,
+        maxWidth = nMaxWidth
+    })
+    local posZ = uiElements.field(tostring(value[3]),fieldChanged(formField,3)):with({
+        minWidth = nMinWidth,
+        maxWidth = nMaxWidth
+    })
+    --snip--
+    local x = uiElements.label("x")
+    local y = uiElements.label("y")
+    local z = uiElements.label("z")
+    local fieldContext = contextMenu.addContextMenu(
+        field,
+        function ()
+            return grid.getGrid({
+                x,y,z,
+                posX,posY,posZ
+            },3)
+        end,
+        {
+            shouldShowMenu = shouldShowMenu, --shouldShowMenu is just a function defined elsewhere. Currently that definition always returns true
+            mode = "focused"
+        }
+    )
+    --snip--
+    formField.posX = posX
+    formField.posY = posY
+    formField.posZ = posZ
+    formField.field = field
+    --snip--
+    formField.elements = {
+        label, fieldContext
+    }
+
+    formField = setmetatable(formField, positionField._MT)
+
+    return formField
+```
+Notice how we create some UI elements, add a context menu to one of them, and pass the others into a widget. In this case, the widget is a grid so these elements are displayed nicely in another window. But we can still keep references around to them for our convivence.
+
+For another example, you can see the [color](https://github.com/CelestialCartographers/Loenn/blob/ui-olympUI/src/ui/forms/fields/color.lua) field
