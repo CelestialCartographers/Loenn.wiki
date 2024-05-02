@@ -1,5 +1,8 @@
-Lönn supports the creation of custom form fields(which is what the fieldType controls in the fieldInformation) by placing them in the `ui/forms/fields` folder. Form fields allow you to control what kinds of inputs your forms can accept. You can use custom form fields to achieve two effects: (1) specific validation and (2) integrating UI into forms
-
+Lönn supports the creation of custom form fields(which is what the fieldType controls in the fieldInformation) by placing them in the `ui/forms/fields` folder. Form fields allow you to control what kinds of inputs your forms can accept.
+## table of contents
+- [Specific Validation](#specific-validation)
+- [Integrating UI and advanced forms](#integrating-ui-and-advanced-forms)
+- [Using Widgets in Forms](#using-widgets-in-forms)
 ## Specific Validation
 If you want to have reusable validation for a textbox input, you can use the following pattern:
 
@@ -69,7 +72,7 @@ end
 
 return fileName
 ```
-## Integrating UI and advanced forms
+## Integrating UI and Advanced Forms
 For creating custom UI elements, see _[**Custom UI Elements**](Custom-UI-Elements)_. This section will cover advanced form setup and the built-in UI elements. If you want to see the source code for the forms that ship with lönn by default, you can view the source code files on the `ui-olympUI` branch [here](https://github.com/CelestialCartographers/Loenn/tree/ui-olympUI/src/ui/forms/fields).
 
 Form fields should provide the following fields:
@@ -166,7 +169,7 @@ You can modify the style of elements by accessing its `style` field, which can b
 Finally, labels can be given tooltips by setting their `tooltipText` field.
 
 For an example, you can look through [ui/forms/fields/string](https://github.com/CelestialCartographers/Loenn/blob/ui-olympUI/src/ui/forms/fields/string.lua).
-## Using Widgets in forms
+## Using Widgets in Forms
 Lönn provides many UI widgets that let you make custom UI without actually making custom UI! There are, of course, a few restrictions, but widgets are a very power feature. You can view which widgets are available as well as their source code [here](https://github.com/CelestialCartographers/Loenn/tree/ui-olympUI/src/ui/widgets). These can be used in your forms by using a context menu, which allows you to open widgets on click! To use this, add `local contextMenu=require("ui.context_menu")` to your file, as well as the require needed for whichever widget you want to use. Then, you can add a context menu to a UI element with `local elementContext=contextMenu.addContextMenu(element, widgetFactory,options)` with the parameters described bellow
 - `element`: the UI element to add a context window to
 - `widgetFactory()`: a function that returns a widget
