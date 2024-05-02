@@ -128,7 +128,7 @@ function booleanField.getElement(name, value, options)
 end
 return booleanField
 ```
-This field uses 1 UI element, a checkbox. Many fields will also use a label element, which is usually listed first in the `elements` value. Additionally, notice this field relies on a higher order function `fieldChanged`, which returns a callback. This is a common pattern
+This field uses 1 UI element, a checkbox. Many fields will also use a label element, which is usually listed first in the `elements` value. Additionally, notice this field relies on a higher order function `fieldChanged`, which returns a callback. This is a common pattern.
 
 There are a wide variety of UI elements available in Lönn which you can see in the [OlympUI repository](https://github.com/EverestAPI/OlympUI). There are a lot of elements available for use, including:
 - `button`: a button you can click. When clicked it calls a provided callback
