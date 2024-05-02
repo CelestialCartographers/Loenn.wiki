@@ -236,7 +236,7 @@ function positionField.getElement(name, value, options)
 ```
 Notice how we create some UI elements, add a context menu to one of them, and pass the others into a widget. In this case, the widget is a grid so these elements are displayed nicely in another window. But we can still keep references around to them for our convivence.
 
-Of the available widgets, the following seem the most useful:
+Of the available widgets, the following seem the most useful in forms:
 - `collapsable`: A widget that when clicked expands into a column. Created with `collapsable.getCollapsable(text, content, options)` where `text` is used as the header label, content is a UI element or widget, and `options` is an optional table with the field `startOpen`
 - `colorPicker`: The color picker used by the [color](https://github.com/CelestialCartographers/Loenn/blob/ui-olympUI/src/ui/forms/fields/color.lua) field. See the [color](https://github.com/CelestialCartographers/Loenn/blob/ui-olympUI/src/ui/forms/fields/color.lua) field for more info
 - `grid`: a grid of UI elements. Basically creates new window with the provided elements in a grid. Created with `grid.getGrid(elements,columnCount)` where `elements` is the list of elements in the grid, and columnCount is the number of columns in the desired grid
