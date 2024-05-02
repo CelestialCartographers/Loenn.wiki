@@ -128,7 +128,7 @@ function booleanField.getElement(name, value, options)
 end
 return booleanField
 ```
-This field uses 1 UI element, a checkbox. Many fields will also use a label element, which is usually listed first in the `elements` value. Additionally, notice this field relies on a higher order function `fieldChanged`, which returns a callback function that takes the element, new value, and (potentially) old value as parameters. This is a common pattern.
+This field uses 1 UI element, a checkbox. Many advanced forms might use 2 or more UI elements, which can all be added to the `elements` list. Additionally, notice this field relies on a higher order function `fieldChanged`, which returns a callback function. This is a common pattern.
 
 There are a wide variety of UI elements available in Lönn which you can see in the [OlympUI repository](https://github.com/EverestAPI/OlympUI). There are a lot of elements available for use, including:
 - `button`: a button you can click. When clicked it calls a provided callback
@@ -159,7 +159,7 @@ Creates a new editable text field with an empty default value, a callback provid
 
 Similarly, some UI elements can be further modified with the `:setEnabled(enabled)` method, which can be used to disable a UI element(ie make a text field not editable), and the `:setPlaceholder(text)` method can be used to set the default text of a editable text field.
 
-You can also use the `:setText(text)` method to update the displayed text of an editable text field, and the `:repaint()` method to force a UI element to redraw itself. Equivalently, you can set the `label.text` field of a button element to update its text(and `label.tooltipText` to update the tooltip)
+You can also use the `:setText(text)` method to update the displayed text of an editable text field(say in the `_MT.__index:setValue()` on your form), and the `:repaint()` method to force a UI element to redraw itself. Equivalently, you can set the `label.text` field of a button element to update its text(and `label.tooltipText` to update the tooltip)
 
 You can modify the style of elements by accessing its `style` field, which can be used to make fields red to show invalidity.
 
