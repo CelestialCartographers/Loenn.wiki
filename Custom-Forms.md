@@ -174,7 +174,7 @@ Lönn provides many UI widgets that let you make custom UI without actually maki
   - `shouldShowMenu(element, x, y, button)`: a function that determines when the menu should be shown. Mandatory to get the menu to show.
   - `mode`: What mode to spawn the menu in. You probably want this to have the value `"focused"`
 
-Then, you replace `element` with `elementContext` in the list of elements attached to your form field instance in `getElement`. As an example, the following code is from the dev version of [Lönn Project Manager](https://github.com/gregovin/LoennProjectManager)
+Then, you replace `element` with `elementContext` in the list of elements attached to your form field instance in `getElement`. As an example, the following code is from the [dev version of Lönn Project Manager](https://github.com/gregovin/LoennProjectManager)
 
 ```lua
 local contextMenu = require("ui.context_menu")
