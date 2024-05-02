@@ -34,7 +34,7 @@ return exampleField
 ```
 Note that the options parameter is a table containing everything in the fieldInformation but the fieldType, which allows you to parameterize the behavior of your form
 
-For example, a field that validates something is a valid filename might look something like
+For example, a field that validates that a string is a valid cross-platform filename might look something like
 ```lua
 local stringField = require("ui.forms.fields.string")
 
