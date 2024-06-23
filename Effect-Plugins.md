@@ -46,7 +46,7 @@ Most functions make use of the `style` object. It is a list of `effect`, `apply`
   A list of effect attributes that should not be displayed in the styleground menu.
 - `fieldOrder:table`  
   `fieldOrder(style):table`  
-  A list of effect attributes specifying the order that these attributes will be displayed in in the styleground menu. Any attribute not specified in this table will be added to the end of the menu in alphabetical order.
+  A list of effect attributes specifying the order that these attributes will be displayed in in the styleground menu. Any attribute not specified in this table will be added to the end of the menu in alphabetical order. You should add `"only","exclude","tag","flag","notFlag"` at the start, to preserve the order of default attributes.
 - `fieldInformation:table`  
   `fieldInformation(style):table`  
   Key-value pairs of effect attributes. Each key is an attribute name as specified in `defaultData` and its value is a table specifying additional metadata relevant for displaying the attribute's value. Custom form fields may add their own options here.
