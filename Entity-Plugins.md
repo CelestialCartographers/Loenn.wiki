@@ -114,7 +114,7 @@ Placement information consists of up to three fields:
   - `allowEmpty:boolean`  
     Used with the `"color"` field type. Determines whether the field may be left empty. Defaults to `false`.
   - `default`  
-    A default value. Normally, all entity attributes have their default value specified in the placement. Should a new attribute be added to the entity at a later time, entities that are already placed would not have the attribute and the field would not show up. This option forces the attribute to show up and be set to the specified value. Also useful for fields that can be unset.
+    An optional default value. Normally, all entity attributes have their default value specified in the placement. Should a new attribute be added to the entity at a later time, entities that are already placed would not have the attribute and the field would not show up. This option forces the attribute to show up and be set to the specified value. Also useful for fields that can be unset.
 
 ## Rendering
 
