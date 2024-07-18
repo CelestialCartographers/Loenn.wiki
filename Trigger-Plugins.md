@@ -82,7 +82,7 @@ Placement information consists of up to three fields:
   `fieldInformation(trigger):table`  
   Key-value pairs of trigger attributes. Each key is an attribute name as specified in the placement `data` and its value is a table specifying additional metadata relevant for displaying the attribute's value. Custom form fields may add their own options here.
   - `fieldType:string`  
-    Determines the type of field used to display and validate the attribute. May be `"integer"`, `"color"`, `"boolean"`, `"number"`, or `"string"`. Only `"integer"` and `"color"` are usually useful as the other types will typically be guessed from the attribute's current value.
+    Determines the type of field used to display and validate the attribute. May be `"integer"`, `"color"`, `"boolean"`, `"number"`, `"string"`, or `"list"`. Only `"integer"`, `"color"`, and `"list"` are usually useful as the other types will typically be guessed from the attribute's current value.
   - `minimumValue:integer or number`  
     Used with the `"integer"` and `"number"` field types. Determines the minimum allowed value for that attribute. Defaults to negative infinity (`-math.huge`)
   - `maximumValue:integer or number`  
