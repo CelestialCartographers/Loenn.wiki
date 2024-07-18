@@ -102,4 +102,4 @@ Placement information consists of up to three fields:
   - `allowEmpty:boolean`  
     Used with the `"color"` field type. Determines whether the field may be left empty. Defaults to `false`.
   - `default`  
-    An optional default value. Normally, all entity attributes have their default value specified in the placement. Should a new attribute be added to the entity at a later time, entities that are already placed would not have the attribute. Setting this option fills the potentially empty field with the specified value if needed.
+    An optional default value. Normally, all trigger attributes have their default value specified in the placement. Should a new attribute be added to the trigger at a later time, triggers that are already placed would not have the attribute. Setting this option fills the potentially empty field with the specified value if needed.
