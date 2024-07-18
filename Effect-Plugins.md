@@ -71,4 +71,4 @@ Most functions make use of the `style` object. It is a list of `effect`, `apply`
   - `allowEmpty:boolean`  
     Used with the `"color"` field type. Determines whether the field may be left empty. Defaults to `false`.
   - `default`  
-    An optional default value. Normally, all entity attributes have their default value specified in the placement. Should a new attribute be added to the entity at a later time, entities that are already placed would not have the attribute. Setting this option fills the potentially empty field with the specified value if needed.
+    An optional default value. Normally, all attributes have their default value specified in the placement. Should a new attribute be added to the effect at a later time, effects that are already placed would not have the attribute. Setting this option fills the potentially empty field with the specified value if needed.
