@@ -65,6 +65,9 @@ Placement information consists of up to three fields:
 - `triggerText:string`  
   `triggerText(room, trigger):string`  
   Custom text to be displayed by the trigger. Replaces the default trigger name display.
+- `category:string`  
+  `category():string`  
+  General category this trigger belongs to. Determines the colour of the trigger and the View category it is displayed with. May be one of `camera`, `audio`, `visual`, or `default`. Defaults to `default`.
 
 
 ## Attribute Fields
