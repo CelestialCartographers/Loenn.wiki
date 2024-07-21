@@ -118,7 +118,7 @@ Placement information consists of up to three fields:
   - `useAlpha:boolean`  
     Used with the `"color"` field type. Determines whether the colour should contain a configurable alpha value. Defaults to `false`.
   - `elementOptions:table`  
-    Used with the `"list"` field type. Determines the type and options of the individual elements in the list. Has the same structure as `fieldInformation` itself for the element type.
+    Used with the `"list"` field type. Determines the type and options of the individual elements in the list. Has the same structure as `fieldInformation` itself for the element field.
   - `elementDefault`  
     Used with the `"list"` field type. Determines the default value a new list element should have after being added to the list.
   - `elementSeparator:string`  
