@@ -82,7 +82,7 @@ Placement information consists of up to three fields:
   A pair of integers determining the minimum width and height in pixels that an entity _should_ have. Values between `minimumSize` and this will display a warning. Defaults to the value of `minimumSize`, or `{8, 8}` otherwise.
 - `warnAboveSize:{integer, integer}`  
   `warnAboveSize(room, entity):integer, integer`  
-  A pair of integers determining the maximum width and height in pixels that an entity _should_ have. Defaults to the value of `maximumSize`, or infinity (`{math.huge, math.huge}`) otherwise.
+  A pair of integers determining the maximum width and height in pixels that an entity _should_ have. Values between this and `maximumSize` will display a warning. Defaults to the value of `maximumSize`, or infinity (`{math.huge, math.huge}`) otherwise.
 
 
 ## Attribute Fields
