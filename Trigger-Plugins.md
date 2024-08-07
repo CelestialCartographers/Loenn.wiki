@@ -79,7 +79,7 @@ Placement information consists of up to three fields:
   `ignoredFieldsMultiple(trigger):table`  
   A list of _additional_ trigger attributes that should not be displayed in the properties menu when multiple triggers are selected.
 - `ignoredSimilarityKeys:table`  
-  `ignoredSimilarityKeys(entity):table`  
+  `ignoredSimilarityKeys(trigger):table`  
   A list of trigger fields and attributes that should not be considered when checking for similar triggers to select in strict mode. Defaults to `{"_name", "_id", "_type", "originX", "originY", "x", "y"}`.
 - `fieldOrder:table`  
   `fieldOrder(trigger):table`  
