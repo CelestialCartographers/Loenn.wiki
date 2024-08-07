@@ -95,7 +95,7 @@ Placement information consists of up to three fields:
   A list of _additional_ entity attributes that should not be displayed in the properties menu when multiple entities are selected.
 - `ignoredSimilarityKeys:table`  
   `ignoredSimilarityKeys(entity):table`  
-  A list of entity fields and attributes that should not be considered when checking for entity similarity in strict mode. Defaults to `{"_name", "_id", "_type", "originX", "originY", "x", "y"}`.
+  A list of entity fields and attributes that should not be considered when checking for similar entities to select in strict mode. Defaults to `{"_name", "_id", "_type", "originX", "originY", "x", "y"}`.
 - `fieldOrder:table`  
   `fieldOrder(entity):table`  
   A list of entity attributes specifying the order that these attributes will be displayed in in the properties menu. Any attribute not specified in this table will be added to the end of the menu in alphabetical order. Defaults to displaying `x`, `y`, `width` and `height` at the top.
