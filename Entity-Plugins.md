@@ -221,13 +221,13 @@ For customizing node rendering, the same functions as in the [Rendering](#render
 - `onFlip(room, entity, horizontal, vertical):boolean`  
   Callback that is run whenever an entity is being flipped. `horizontal` is `true` if a horizontal flip is being performed, `vertical` is `true` if a vertical flip is being performed. Return `false` to cancel the action.
 - `flip(room, entity, horizontal, vertical):boolean`  
-  Callback to flip the selected entity. `horizontal` is `true` if the entity should be flipped horizontally, `vertical` is `true` if the entity should be flipped vertically. If this is not implemented, flipping does nothing for this entity. Returns `true` if the entity has been successfully flipped, `false` otherwise.
+  Flips the selected entity. `horizontal` is `true` if the entity should be flipped horizontally, `vertical` is `true` if the entity should be flipped vertically. If this is not implemented, flipping does nothing for this entity. Returns `true` if the entity has been successfully flipped, `false` otherwise.
 - `updateFlipSelection(room, entity, node, selection, horizontal, vertical)`  
   Overwrites flip selection update. Allows manually changing the selection rectangle after a flip. A node index of `0` means the entity itself.
 - `onRotate(room, entity, direction):boolean`  
   Callback that is run whenever an entity is being rotated. `direction` is an integer specifying the number of steps and direction of the rotation, typically `1` or `-1`. The value is positive for clockwise rotations and negative for anticlockwise rotations. Return `false` to cancel the action.
 - `rotate(room, entity, direction):boolean`  
-  Callback to rotate the selected entity. `direction` is an integer specifying the number of steps and direction of the rotation, typically `1` or `-1`. The value is positive for clockwise rotations and negative for anticlockwise rotations. If this is not implemented, rotating does nothing for this entity. Returns `true` if the entity has been successfully rotated, `false` otherwise.
+  Rotates the selected entity. `direction` is an integer specifying the number of steps and direction of the rotation, typically `1` or `-1`. The value is positive for clockwise rotations and negative for anticlockwise rotations. If this is not implemented, rotating does nothing for this entity. Returns `true` if the entity has been successfully rotated, `false` otherwise.
 - `updateRotateSelection(room, entity, node, selection, direction)`  
   Overwrites rotate selection update. Allows manually changing the selection rectangle after a rotation. A node index of `0` means the entity itself.
 
