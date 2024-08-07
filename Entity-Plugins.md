@@ -89,7 +89,7 @@ Placement information consists of up to three fields:
 
 - `ignoredFields:table`  
   `ignoredFields(entity):table`  
-  A list of entity attributes that should not be displayed in the properties menu.
+  A list of entity attributes that should not be displayed in the properties menu. Defaults to `{"_name", "_id", "originX", "originY"}`.
 - `ignoredFieldsMultiple:table`  
   `ignoredFieldsMultiple(entity):table`  
   A list of _additional_ entity attributes that should not be displayed in the properties menu when multiple entities are selected.
