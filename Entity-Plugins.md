@@ -73,10 +73,16 @@ Placement information consists of up to three fields:
   A pair of booleans determining whether the entity can be resized along its horizontal and vertical axis, respectively. Defaults to `true` on the first value if the entity's placement has width and on the second value if the entity's placement has height, `false` otherwise.
 - `minimumSize:{integer, integer}`  
   `minimumSize(room, entity):integer, integer`  
-  A pair of integers determining the minimum width and height in pixels that an entity may have. Defaults to `{8, 8}`.
+  A pair of integers determining the minimum width and height in pixels that an entity may have. It is not possible to resize the entity below these values. Defaults to `{1, 1}`.
 - `maximumSize:{integer, integer}`  
   `maximumSize(room, entity):integer, integer`  
-  A pair of integers determining the maximum width and height in pixels that an entity may have. Defaults to infinity (`{math.huge, math.huge}`).
+  A pair of integers determining the maximum width and height in pixels that an entity may have. It is not possible to resize the entity above these values. Defaults to infinity (`{math.huge, math.huge}`).
+- `warnBelowSize:{integer, integer}`  
+  `warnBelowSize(room, entity):integer, integer`  
+  A pair of integers determining the minimum width and height in pixels that an entity _should_ have. Values between `minimumSize` and this will display a warning. Defaults to the value of `minimumSize`, or `{8, 8}` otherwise.
+- `warnAboveSize:{integer, integer}`  
+  `warnAboveSize(room, entity):integer, integer`  
+  A pair of integers determining the maximum width and height in pixels that an entity _should_ have. Defaults to the value of `maximumSize`, or infinity (`{math.huge, math.huge}`) otherwise.
 
 
 ## Attribute Fields
