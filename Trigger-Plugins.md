@@ -74,7 +74,7 @@ Placement information consists of up to three fields:
 
 - `ignoredFields:table`  
   `ignoredFields(trigger):table`  
-  A list of trigger attributes that should not be displayed in the properties menu.
+  A list of trigger attributes that should not be displayed in the properties menu. Defaults to `{"_name", "_id", "originX", "originY"}`.
 - `ignoredFieldsMultiple:table`  
   `ignoredFieldsMultiple(trigger):table`  
   A list of _additional_ trigger attributes that should not be displayed in the properties menu when multiple triggers are selected.
