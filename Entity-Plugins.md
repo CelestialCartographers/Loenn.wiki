@@ -105,7 +105,7 @@ Placement information consists of up to three fields:
   - `fieldType:string`  
     Determines the type of field used to display and validate the attribute. May be `"integer"`, `"color"`, `"boolean"`, `"number"`, `"string"`, or `"list"`. Only `"integer"`, `"color"`, and `"list"` are usually useful as the other types will typically be guessed from the attribute's current value.
   - `default`  
-    An optional default value. Normally, all entity attributes have their default value specified in the placement. Should a new attribute be added to the entity at a later time, entities that are already placed would not have the attribute. Setting this option fills the potentially empty field with the specified value if needed.
+    An optional default value. Requires `fieldOrder` to also be defined. Normally, all entity attributes have their default value specified in the placement. Should a new attribute be added to the entity at a later time, entities that are already placed would not have the attribute. Setting this option fills the potentially empty field with the specified value if needed. It does **not** retroactively add the attribute to the already placed entities until the mapper modifies them.
   - `minimumValue:integer or number`  
     Used with the `"integer"` and `"number"` field types. Determines the minimum allowed value for that attribute. Defaults to negative infinity (`-math.huge`)
   - `maximumValue:integer or number`  
