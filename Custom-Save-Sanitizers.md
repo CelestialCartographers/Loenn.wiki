@@ -9,7 +9,9 @@ local sanitizer={}
 sanitizer.beforeSave(filename,state)
   --your code here
 end
---similar to before save but runs later
+--optional, runs after the file is saved
+--filename: string, the absolute path to the bin file
+--state: table, the loaded state of the map being saved
 sanitizer.afterSave(filename,state)
   -your code here
 end
