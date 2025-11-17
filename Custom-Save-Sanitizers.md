@@ -13,7 +13,7 @@ end
 --filename: string, the absolute path to the bin file
 --state: table, the loaded state of the map being saved
 sanitizer.afterSave(filename,state)
-  -your code here
+  --your code here
 end
 return sanitizer
 ```
