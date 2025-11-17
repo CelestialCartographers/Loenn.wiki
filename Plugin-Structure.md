@@ -17,6 +17,7 @@ Lönn expects to find specific data in such a table, depending on the type of pl
 - `lang`
 - `libraries`
 - `tools`
+- `save_sanitizers`
 - `scenes`
 - `ui/windows`
 - `ui/forms/fields`
