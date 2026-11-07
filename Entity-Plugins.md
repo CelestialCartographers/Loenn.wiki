@@ -52,6 +52,10 @@ Placement information consists of up to three fields:
   `nodeLimits(room, entity):min, max`  
   A pair of integers specifying the minimum and maximum number of nodes that this entity can have. Defaults to {0,0}. If the maximum value is `-1`, there is no upper limit.
 
+- `nodeInitialCount:integer`
+  `nodeInitialCount(room, entity):integer`
+  An integer determining how many nodes the entity has when being placed. Defaults to the minimum of `nodeLimits`.
+
 - `nodeVisibility:string`  
   `nodeVisibility(entity):string`  
   May be one of the strings `"never"`, `"selected"`, or `"always"`. Determines when the entity's nodes are to be rendered. Defaults to `"selected"`.  
