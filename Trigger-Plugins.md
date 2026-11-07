@@ -51,7 +51,7 @@ Placement information consists of up to three fields:
 
 - `nodeInitialCount:integer`  
   `nodeInitialCount(room, entity):integer`  
-  An integer determining how many nodes the entity has when being placed. Defaults to the minimum of `nodeLimits`.
+  An integer determining how many nodes the trigger has when being placed. Defaults to the minimum of `nodeLimits`.
 
 - `nodeVisibility:string`  
   `nodeVisibility(trigger):string`  
